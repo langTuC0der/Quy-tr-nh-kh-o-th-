@@ -688,6 +688,136 @@ code {
 .vp-title { font-size: clamp(17px, 1.35vw, 21px); font-weight: 900; color: var(--indigo); line-height: 1.25; }
 .vp-sub { font-size: clamp(12.5px, 0.92vw, 14px); color: var(--muted); margin-top: 4px; font-weight: 500; }
 
+/* Pictorial Mini Cards & Hubs (T2, T5, T6, T7) */
+.wing-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: clamp(14px, 1.8vw, 26px); width: 100%; align-items: stretch; }
+.wing-panel {
+  background: rgba(255,255,255,0.75); border: 1.5px solid var(--line); border-radius: 18px;
+  padding: clamp(13px, 1.4vw, 20px); display: flex; flex-direction: column; gap: 11px;
+}
+.wing-hd { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--indigo); text-transform: uppercase; }
+.mini-pic-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 13px;
+  padding: clamp(11px, 1.1vw, 16px) clamp(13px, 1.3vw, 18px); box-shadow: var(--shadow-sm);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.2s ease;
+}
+.mini-pic-card::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 4px; background: var(--indigo); }
+.mini-pic-card.mc-cyan::before  { background: var(--cyan); }
+.mini-pic-card.mc-green::before { background: var(--green); }
+.mini-pic-card.mc-red::before   { background: var(--red); }
+.mini-pic-card.mc-amber::before { background: var(--gold); }
+.mini-pic-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--cyan); }
+.mini-pic-card:hover .zoom-pill { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+
+/* T6 Decision Fork (KQ T0 -> 3 Branches) */
+.fork-wrap { display: grid; grid-template-columns: 185px 38px 1fr; align-items: center; gap: 0; width: 100%; }
+.fork-root {
+  background: linear-gradient(145deg, #221258 0%, #341E7E 100%); color: #FFFFFF;
+  border-radius: 18px; padding: 22px 16px; text-align: center; cursor: pointer;
+  box-shadow: 0 14px 32px rgba(34,18,88,0.24); transition: transform 0.22s ease;
+}
+.fork-root:hover { transform: scale(1.03); }
+.fork-branches { display: flex; flex-direction: column; gap: clamp(11px, 1.4vh, 16px); }
+.fork-row {
+  position: relative; overflow: hidden; background: #FFFFFF; border: 1.5px solid var(--line);
+  border-radius: 15px; padding: clamp(12px, 1.2vw, 18px) clamp(15px, 1.5vw, 22px);
+  display: grid; grid-template-columns: 205px 1fr auto; align-items: center; gap: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.fork-row::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 5px; background: var(--cyan); }
+.fork-row.fr-green::before { background: var(--green); }
+.fork-row.fr-red::before   { background: var(--red); }
+.fork-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.fork-btn {
+  padding: 6px 11px; border-radius: 9px; border: 1px solid var(--line); background: #F8FAFC;
+  color: var(--indigo); font-size: 11.8px; font-weight: 700; cursor: pointer; font-family: inherit;
+  transition: all 0.18s ease; white-space: nowrap;
+}
+.fork-btn:hover { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+
+/* T8 Master Flow 4-Phase Rail + Slide-over Drawer + 3D Flip SOPs */
+.t8-tabs { display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 10px; border: 1px solid var(--line); }
+.t8-tab-btn {
+  border: none; background: transparent; padding: 6px 13px; border-radius: 7px;
+  font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit; transition: all 0.18s;
+}
+.t8-tab-btn.active { background: var(--indigo); color: #FFFFFF; box-shadow: var(--shadow-sm); }
+.t8-pane { display: none; width: 100%; }
+.t8-pane.active { display: block; }
+
+.timeline-rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.3vw, 18px); width: 100%; align-items: stretch; }
+.phase-col {
+  position: relative; background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 15px;
+  padding: 12px 12px 13px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px;
+}
+.phase-col::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 14px 14px 0 0; background: var(--indigo); }
+.phase-col.ph-cyan::before  { background: var(--cyan); }
+.phase-col.ph-red::before   { background: var(--red); }
+.phase-col.ph-green::before { background: var(--green); }
+.phase-col:not(:last-child)::after {
+  content: "→"; position: absolute; right: calc(-0.5 * clamp(12px, 1.3vw, 18px) - 9px); top: 22px;
+  width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF;
+  border: 1.5px solid var(--indigo-border); color: var(--indigo); font-size: 10.5px; font-weight: 900;
+  display: grid; place-items: center; z-index: 5; box-shadow: var(--shadow-sm);
+}
+.phase-hd { padding-bottom: 6px; border-bottom: 1px solid #EEF2F7; }
+.phase-num { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+.phase-name { font-size: 13.8px; font-weight: 900; color: var(--indigo); margin-top: 1px; }
+.ms-item {
+  border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px;
+  background: #F8FAFC; cursor: pointer; transition: all 0.2s ease;
+}
+.ms-item:hover { background: #FFFFFF; border-color: var(--cyan); transform: translateX(3px); box-shadow: var(--shadow-sm); }
+.ms-item.dimmed { opacity: 0.22; filter: grayscale(0.7); }
+.ms-item.lit { background: #FFFFFF; border-color: var(--red); box-shadow: 0 5px 16px rgba(188, 20, 37, 0.13); }
+.ms-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-bottom: 2px; }
+.ms-time { font-size: 10.8px; font-weight: 800; color: var(--red); }
+.ms-title { font-size: 12.2px; font-weight: 800; color: var(--indigo); line-height: 1.24; }
+.ms-roles { font-size: 10.8px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+/* 3D Flip SOP Cards (T8_1 -> T8_5) */
+.flip-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 24px); width: 100%; height: clamp(330px, 54vh, 475px); }
+.flip-card { perspective: 1300px; cursor: pointer; position: relative; height: 100%; }
+.flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1); }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 16px; background: #FFFFFF; border: 1.5px solid var(--line); box-shadow: var(--shadow-sm);
+  overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(16px, 1.6vw, 24px);
+}
+.flip-face::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--indigo); }
+.flip-card.c-red .flip-face::before   { background: var(--red); }
+.flip-card.c-cyan .flip-face::before  { background: var(--cyan); }
+.flip-card.c-green .flip-face::before { background: var(--green); }
+.flip-card.c-amber .flip-face::before { background: var(--gold); }
+.flip-back { transform: rotateY(180deg); background: linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%); border-color: var(--indigo-border); box-shadow: var(--shadow-md); }
+.check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; overflow-y: auto; }
+.check-item { display: flex; align-items: flex-start; gap: 8px; font-size: clamp(12.2px, 0.92vw, 13.8px); color: var(--slate); line-height: 1.45; cursor: pointer; }
+.check-item input[type="checkbox"] { margin-top: 3px; width: 15px; height: 15px; accent-color: var(--green); flex-shrink: 0; }
+.check-item.checked span { text-decoration: line-through; opacity: 0.55; }
+
+/* Slide-over Drawer */
+.drawer-backdrop {
+  position: fixed; inset: 0; z-index: 220; background: rgba(15, 23, 42, 0.34); backdrop-filter: blur(4px);
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease, visibility 0.25s;
+}
+.drawer-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 92vw); z-index: 221;
+  background: #FFFFFF; box-shadow: -16px 0 48px rgba(15, 23, 42, 0.18);
+  transform: translateX(102%); transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex; flex-direction: column; padding: 24px 26px; overflow-y: auto;
+}
+.drawer.open { transform: translateX(0); }
+.dr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.dr-block { background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 11px; }
+.dr-block h4 { font-size: 10.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+.dr-block ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.dr-block li { position: relative; padding-left: 14px; font-size: 13px; color: var(--slate); line-height: 1.48; }
+.dr-block li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); }
+
 @media print {
   html, body { overflow: visible; height: auto; background: #FFFFFF; }
   .taskbar, .progress-bar, .overview-modal, .gbg { display: none !important; }
@@ -721,7 +851,7 @@ code {
     </div>
 
     <div class="tb-right">
-      <a class="nav-btn" href="./nhiem-vu-bo-phan.html" style="text-decoration:none;" title="Mở trang Nhiệm vụ 7 Bộ phận & RACI">Nhiệm vụ BP</a>
+      <button class="nav-btn" onclick="goTo('T8','auto')" title="Mở Master Flow & 5 Phòng ban">Phòng ban (T8)</button>
       <button class="nav-btn" onclick="goTo('T6','auto')" title="Nhảy nhanh sang Nhánh Phụ lục 6">Nhánh PL6</button>
       <button class="nav-btn primary" onclick="toggleOverview()" title="Phím tắt: O">Bản đồ 3D (O)</button>
       <button class="nav-btn" onclick="window.print()" title="In / Lưu PDF">PDF</button>
@@ -761,7 +891,7 @@ code {
     <div class="hero-meta">
       <span class="chip indigo">Phòng QLĐT &amp; VH: Nguyễn Xuân Bách · Mai Xuân Chinh</span>
       <span class="chip cyan">Trung tâm EdTech: Trần Minh Cường</span>
-      <span class="chip red">8 Trạm chính · 30 Slide con 3D</span>
+      <span class="chip red">9 Trạm chính · 35 Slide con 3D</span>
     </div>
   </div>
   <div class="hero-visual">
@@ -821,7 +951,7 @@ code {
     <section class="slide" id="slide-T1" data-id="T1">
       <div class="s-head">
         <div>
-          <div class="s-eyebrow indigo"><span class="dot"></span>TRẠM CHÍNH 1 / 7 • PHẦN I</div>
+          <div class="s-eyebrow indigo"><span class="dot"></span>TRẠM CHÍNH 1 / 8 • PHẦN I</div>
           <h1 class="s-title">Khung Quản trị & Cơ cấu Tổ chức Khảo thí</h1>
           <div class="s-sub">Nhìn trực quan 3 trụ cột Điều 1–8 — Bấm vào bất kỳ trụ cột nào để Zoom 3D vào trang chi tiết</div>
         </div>
@@ -1153,94 +1283,103 @@ code {
     <section class="slide" id="slide-T2" data-id="T2">
       <div class="s-head">
         <div>
-          <div class="s-eyebrow cyan"><span class="dot"></span>TRẠM CHÍNH 2 / 7 • PHỤ LỤC 1 – 2 – 3</div>
+          <div class="s-eyebrow cyan"><span class="dot"></span>TRẠM CHÍNH 2 / 8 • PHỤ LỤC 1 – 2 – 3</div>
           <h1 class="s-title">Đánh giá Học phần, Điều kiện Dự thi & Công tác Ra đề</h1>
-          <div class="s-sub">Click bất kỳ Phụ lục nào bên trái hoặc phải để Zoom 3D vào trang chi tiết</div>
+          <div class="s-sub">Trực quan 2 cánh Đầu vào Sinh viên & Kho đề mật — Click từng khối để Zoom 3D vào chi tiết</div>
         </div>
         <div class="s-badge cyan">6 Slide con bên trong</div>
       </div>
       <div class="s-body">
-    <div class="radial-wrap">
-      <div class="radial-canvas" data-radial-hub="T2">
-        
-    <svg class="radial-svg" viewBox="0 0 1060 440" preserveAspectRatio="xMidYMid meet">
-      <circle cx="530" cy="220" r="142" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
-      <circle cx="530" cy="220" r="188" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
-      <line x1="530" y1="220" x2="166" y2="68" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="166" y2="222" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="166" y2="376" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="68" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="222" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="376" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
-      <circle class="orbit-glow" data-hub="T2" data-cy="220" data-r="142" cx="672" cy="220" r="7" fill="#E9A417"
-              style="filter: drop-shadow(0 0 8px rgba(233,164,23,0.9));" />
-    </svg>
-        <div class="radial-core cyan-core" style="top:220px;">
-          <div class="rc-tag">PHỤ LỤC 1–3</div>
-          <div class="rc-title">Chuẩn bị & Ra đề</div>
-          <div class="rc-sub">6 Slide con 3D</div>
-        </div>
-        
-        <div class="sat-card c-indigo  card-3d" data-orbit-idx="0"
-             style="left:18px; top:14px;"
-             onclick="goTo('T2_1', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL1.1 • ĐÁNH GIÁ</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Cơ cấu điểm CNTT & QTKD</div>
-          <div class="sat-d">20% Quá trình · 20% Giữa môn Hackathon · 60% Cuối kỳ.</div>
-        </div>
-        <div class="sat-card c-green  card-3d" data-orbit-idx="1"
-             style="left:18px; top:168px;"
-             onclick="goTo('T2_2', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL1.2 • R-POINT LMS</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Công thức R-point & 4 ĐK dự thi</div>
-          <div class="sat-d">Khớp 100% LMS: R-point ≥80, CC ≥80%, BTVN ≥80%, E-learning ≤3.</div>
-        </div>
-        <div class="sat-card c-amber  card-3d" data-orbit-idx="2"
-             style="left:18px; top:322px;"
-             onclick="goTo('T2_3', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL1.3 • NGOẠI LỆ</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Cơ chế Bảo lãnh thi</div>
-          <div class="sat-d">Nộp đơn trên lms-student, xét duyệt có điều kiện & cam kết.</div>
-        </div>
-        <div class="sat-card c-cyan  card-3d" data-orbit-idx="3"
-             style="left:746px; top:14px;"
-             onclick="goTo('T2_4', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL2.1 • RA ĐỀ</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Timeline Ra đề 4 mốc chuẩn</div>
-          <div class="sat-d">≥15 LV → ≥07 LV → ≥03 LV → −01h trước giờ thi.</div>
-        </div>
-        <div class="sat-card c-red  card-3d" data-orbit-idx="4"
-             style="left:746px; top:168px;"
-             onclick="goTo('T2_5', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL2.2 • AN NINH</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Bảo mật kho đề & Xử lý lộ đề</div>
-          <div class="sat-d">Cấm tải lên QLĐT, cấm giao file gốc CBCT; báo khẩn 3 đầu mối.</div>
-        </div>
-        <div class="sat-card c-indigo  card-3d" data-orbit-idx="5"
-             style="left:746px; top:322px;"
-             onclick="goTo('T2_6', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL3.1 • GIỮA KỲ</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Kiểm tra giữa học phần</div>
-          <div class="sat-d">Tổ chức đánh giá tiến độ giữa môn, chốt điểm lên LMS.</div>
+<div class="wing-grid">
+  <!-- CÁNH TRÁI: CHUẨN ĐẦU VÀO SINH VIÊN (PL1 & PL3) -->
+  <div class="wing-panel" style="background:linear-gradient(180deg,#F5F3FF 0%,#FFFFFF 100%);border-color:var(--indigo-border);">
+    <div class="wing-hd"><span>CÁNH 1 • CHUẨN ĐẦU VÀO SINH VIÊN (PL1 &amp; PL3)</span><span class="chip indigo">4 Slide con</span></div>
+
+    <div class="mini-pic-card card-3d" onclick="goTo('T2_1','zoom-in')">
+      <div style="display:flex;align-items:center;gap:13px;">
+        <svg viewBox="0 0 56 56" width="52" height="52" style="flex-shrink:0;">
+          <circle cx="28" cy="28" r="20" fill="none" stroke="#E2E8F0" stroke-width="8"/>
+          <circle cx="28" cy="28" r="20" fill="none" stroke="#221258" stroke-width="8" stroke-dasharray="75.4 125.6" transform="rotate(-90 28 28)"/>
+          <circle cx="28" cy="28" r="20" fill="none" stroke="#0099CC" stroke-width="8" stroke-dasharray="25.1 125.6" stroke-dashoffset="-75.4" transform="rotate(-90 28 28)"/>
+          <circle cx="28" cy="28" r="20" fill="none" stroke="#BC1425" stroke-width="8" stroke-dasharray="25.1 125.6" stroke-dashoffset="-100.5" transform="rotate(-90 28 28)"/>
+          <text x="28" y="31" text-anchor="middle" fill="#221258" font-size="9.5" font-weight="900">100%</text>
+        </svg>
+        <div>
+          <div style="font-size:10.5px;font-weight:800;color:var(--indigo);">PL1.1 • CƠ CẤU ĐIỂM CNTT &amp; QTKD</div>
+          <div style="font-size:14.5px;font-weight:800;color:var(--indigo);">20% Quá trình · 20% Hackathon · 60% Cuối kỳ</div>
         </div>
       </div>
-    </div></div>
+      <span class="zoom-pill">Zoom 3D ↘</span>
+    </div>
+
+    <div class="mini-pic-card mc-green card-3d" onclick="goTo('T2_2','zoom-in')">
+      <div style="flex:1;">
+        <div style="font-size:10.5px;font-weight:800;color:var(--green-text);">PL1.2 • CÔNG THỨC R-POINT CHUẨN LMS</div>
+        <div style="font-size:14.5px;font-weight:800;color:var(--indigo);margin-bottom:6px;">4 Điều kiện dự thi bắt buộc</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="chip green">R-point ≥ 80đ</span>
+          <span class="chip cyan">CC ≥ 80%</span>
+          <span class="chip indigo">BTVN ≥ 80%</span>
+          <span class="chip amber">E-learning ≤ 3</span>
+        </div>
+      </div>
+      <span class="zoom-pill">Zoom 3D ↘</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="mini-pic-card mc-amber card-3d" onclick="goTo('T2_3','zoom-in')" style="flex-direction:column;align-items:flex-start;gap:6px;">
+        <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
+          <span style="font-size:10.5px;font-weight:800;color:var(--amber-text);">PL1.3 • NGOẠI LỆ</span>
+          <span class="zoom-pill">↘</span>
+        </div>
+        <div style="font-size:14px;font-weight:800;color:var(--indigo);">Cơ chế Bảo lãnh thi</div>
+        <div style="font-size:11.5px;color:var(--muted);">Nộp trên <code>lms-student</code> · Lưu log duyệt</div>
+      </div>
+      <div class="mini-pic-card card-3d" onclick="goTo('T2_6','zoom-in')" style="flex-direction:column;align-items:flex-start;gap:6px;">
+        <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
+          <span style="font-size:10.5px;font-weight:800;color:var(--indigo);">PL3.1 • GIỮA KỲ</span>
+          <span class="zoom-pill">↘</span>
+        </div>
+        <div style="font-size:14px;font-weight:800;color:var(--indigo);">Kiểm tra giữa học phần</div>
+        <div style="font-size:11.5px;color:var(--muted);">Hackathon / Thực hành · Cảnh báo sớm</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CÁNH PHẢI: KHO ĐỀ MẬT & TIMELINE RA ĐỀ (PL2) -->
+  <div class="wing-panel" style="background:linear-gradient(180deg,#EDF8FC 0%,#FFFFFF 100%);border-color:var(--cyan-border);justify-content:space-between;">
+    <div class="wing-hd"><span>CÁNH 2 • KHO ĐỀ MẬT EDTECH (PL2)</span><span class="chip cyan">2 Slide con</span></div>
+
+    <div class="mini-pic-card mc-cyan card-3d" onclick="goTo('T2_4','zoom-in')" style="flex-direction:column;align-items:stretch;gap:10px;flex:1;justify-content:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:10.5px;font-weight:800;color:var(--cyan-text);">PL2.1 • TIMELINE RA ĐỀ 4 MỐC CHUẨN</div>
+          <div style="font-size:15.5px;font-weight:900;color:var(--indigo);">Phân công → Test đề → Gán đề → Đồng bộ</div>
+        </div>
+        <span class="zoom-pill">Zoom 3D ↘</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;">
+        <div style="background:var(--cyan-soft);border:1px solid var(--cyan-border);border-radius:9px;padding:8px 4px;"><strong style="font-size:12.5px;color:var(--cyan-text);">≥ 15 LV</strong><div style="font-size:10.5px;color:var(--slate);margin-top:2px;">Phân công</div></div>
+        <div style="background:var(--indigo-soft);border:1px solid var(--indigo-border);border-radius:9px;padding:8px 4px;"><strong style="font-size:12.5px;color:var(--indigo);">≥ 07 LV</strong><div style="font-size:10.5px;color:var(--slate);margin-top:2px;">Test đề</div></div>
+        <div style="background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:9px;padding:8px 4px;"><strong style="font-size:12.5px;color:var(--amber-text);">≥ 03 LV</strong><div style="font-size:10.5px;color:var(--slate);margin-top:2px;">Gán đề</div></div>
+        <div style="background:var(--red-soft);border:1px solid var(--red-border);border-radius:9px;padding:8px 4px;"><strong style="font-size:12.5px;color:var(--red);">− 01H</strong><div style="font-size:10.5px;color:var(--slate);margin-top:2px;">Đồng bộ</div></div>
+      </div>
+    </div>
+
+    <div class="mini-pic-card mc-red card-3d" onclick="goTo('T2_5','zoom-in')" style="background:linear-gradient(135deg,#FFFFFF 0%,#FEF2F3 100%);border-color:var(--red-border);">
+      <div>
+        <div style="font-size:10.5px;font-weight:800;color:var(--red);">PL2.2 • AN NINH KHO ĐỀ TUYỆT ĐỐI</div>
+        <div style="font-size:15px;font-weight:900;color:var(--indigo);margin:2px 0 4px;">Cấm tải lên QLĐT · Cấm giao file gốc CBCT</div>
+        <div style="font-size:12px;color:var(--slate);">Lưu Log 100% · Lộ đề báo khẩn 3 đầu mối (EdTech · QLĐT · GĐĐT)</div>
+      </div>
+      <span class="zoom-pill">Zoom 3D ↘</span>
+    </div>
+  </div>
+</div>
+</div>
       <div class="s-foot">
         <div><span class='arrow-tag'>Từ chuẩn hóa đầu vào →</span> R-point khớp 100% LMS và kho đề mật khép kín trước giờ thi ít nhất 01 giờ.</div>
-        <div class="hint">Click từng card để Zoom 3D</div>
+        <div class="hint">Click từng khối để Zoom 3D</div>
       </div>
     </section>
     <section class="slide" id="slide-T2_1" data-id="T2_1">
@@ -1582,7 +1721,7 @@ code {
     <section class="slide" id="slide-T3" data-id="T3">
       <div class="s-head">
         <div>
-          <div class="s-eyebrow red"><span class="dot"></span>TRẠM CHÍNH 3 / 7 • PHỤ LỤC 4 – 5 (ĐIỀU 9–10)</div>
+          <div class="s-eyebrow red"><span class="dot"></span>TRẠM CHÍNH 3 / 8 • PHỤ LỤC 4 – 5 (ĐIỀU 9–10)</div>
           <h1 class="s-title">Chuỗi Khép kín: Tổ chức Thi → Chấm & Kiểm duyệt → Phúc khảo</h1>
           <div class="s-sub">Bấm vào từng Chặng trên luồng để Zoom 3D vào quy trình chi tiết Phụ lục 4 & 5</div>
         </div>
@@ -1829,64 +1968,81 @@ code {
     <section class="slide" id="slide-T4" data-id="T4">
       <div class="s-head">
         <div>
-          <div class="s-eyebrow green"><span class="dot"></span>TRẠM CHÍNH 4 / 7 • PHỤ LỤC 7 – 8</div>
+          <div class="s-eyebrow green"><span class="dot"></span>TRẠM CHÍNH 4 / 8 • PHỤ LỤC 7 – 8</div>
           <h1 class="s-title">Quy chuẩn Đặc thù: Ngoại ngữ (Riki / Jaxtina) & Kỹ năng mềm</h1>
-          <div class="s-sub">Tách riêng chuẩn đánh giá phù hợp đặc thù đào tạo ngôn ngữ và thực hành kỹ năng</div>
+          <div class="s-sub">Nhìn trực quan ngưỡng đạt từng khối đặc thù — Click từng cột để Zoom 3D vào chi tiết</div>
         </div>
         <div class="s-badge green">3 Slide con bên trong</div>
       </div>
       <div class="s-body">
-    <div class="radial-wrap">
-      <div class="radial-canvas" data-radial-hub="T4">
-        
-    <svg class="radial-svg" viewBox="0 0 1060 440" preserveAspectRatio="xMidYMid meet">
-      <circle cx="530" cy="166" r="110" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
-      <circle cx="530" cy="166" r="142" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
-      <line x1="530" y1="166" x2="188" y2="78" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="166" x2="872" y2="78" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="166" x2="530" y2="358" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
-      <circle class="orbit-glow" data-hub="T4" data-cy="166" data-r="110" cx="640" cy="166" r="7" fill="#E9A417"
-              style="filter: drop-shadow(0 0 8px rgba(233,164,23,0.9));" />
-    </svg>
-        <div class="radial-core " style="top:166px;">
-          <div class="rc-tag">PHỤ LỤC 7–8</div>
-          <div class="rc-title">Khối Đặc Thù</div>
-          <div class="rc-sub">Ngoại ngữ & KNM</div>
+<div class="pillar-grid-3">
+  <div class="vp-card vp-red card-3d" onclick="goTo('T4_1','zoom-in')">
+    <div class="card-kicker"><span>PL7.1 • TIẾNG NHẬT (RIKI)</span><span class="zoom-pill">Zoom 3D ↘</span></div>
+    <div class="vp-stage" style="background:linear-gradient(180deg,#FEF2F3 0%,#F8FAFC 100%);border-color:var(--red-border);">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;">
+        <div style="background:#FFFFFF;border:1.5px solid var(--red-border);border-radius:12px;padding:12px;text-align:center;">
+          <div style="font-size:24px;font-weight:900;color:var(--red);">&gt; 90%</div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);margin-top:2px;">Chuyên cần</div>
         </div>
-        
-        <div class="sat-card c-red sat-wide card-3d" data-orbit-idx="0"
-             style="left:18px; top:24px;"
-             onclick="goTo('T4_1', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL7.1 • TIẾNG NHẬT</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Khảo thí Tiếng Nhật (Riki)</div>
-          <div class="sat-d">Chuyên cần > 90% · Điểm đạt ≥ 70/100 · Phối hợp đối tác Riki.</div>
-        </div>
-        <div class="sat-card c-cyan sat-wide card-3d" data-orbit-idx="1"
-             style="left:702px; top:24px;"
-             onclick="goTo('T4_2', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL7.2 • TIẾNG ANH</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Khảo thí Tiếng Anh (Jaxtina)</div>
-          <div class="sat-d">Chuyên cần ≥ 80% · Hoàn thành 100% bài kiểm tra định kỳ.</div>
-        </div>
-        <div class="sat-card c-green sat-bottom card-3d" data-orbit-idx="2"
-             style="left:340px; top:304px;"
-             onclick="goTo('T4_3', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL8.1 • KỸ NĂNG MỀM</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Khảo thí Kỹ năng mềm (K24–K26)</div>
-          <div class="sat-d">50% Quá trình (10% CC + 40% TH) + 50% Cuối kỳ · Không thi trắc nghiệm.</div>
+        <div style="background:#FFFFFF;border:1.5px solid var(--indigo-border);border-radius:12px;padding:12px;text-align:center;">
+          <div style="font-size:24px;font-weight:900;color:var(--indigo);">≥ 70đ</div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);margin-top:2px;">Ngưỡng qua môn</div>
         </div>
       </div>
-    </div></div>
+      <span class="chip indigo">Lò Thị Ngọc Anh · Giáp Thị Minh Hằng</span>
+    </div>
+    <div>
+      <div class="vp-title">Khảo thí Tiếng Nhật (Riki)</div>
+      <div class="vp-sub">Kỷ luật chuyên cần cao &amp; đánh giá đủ 4 kỹ năng JLPT.</div>
+    </div>
+  </div>
+
+  <div class="vp-card vp-cyan card-3d" onclick="goTo('T4_2','zoom-in')">
+    <div class="card-kicker"><span>PL7.2 • TIẾNG ANH (JAXTINA)</span><span class="zoom-pill">Zoom 3D ↘</span></div>
+    <div class="vp-stage" style="background:linear-gradient(180deg,#EDF8FC 0%,#F8FAFC 100%);border-color:var(--cyan-border);">
+      <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+        <div style="background:#FFFFFF;border:1px solid var(--cyan-border);border-radius:10px;padding:10px 12px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--indigo);margin-bottom:5px;"><span>Chuyên cần thực hành</span><span style="color:var(--cyan-text);">≥ 80%</span></div>
+          <div style="height:8px;border-radius:999px;background:#E2E8F0;overflow:hidden;"><div style="width:80%;height:100%;background:var(--cyan);"></div></div>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid var(--green-border);border-radius:10px;padding:10px 12px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--indigo);margin-bottom:5px;"><span>Bài kiểm tra tiến độ</span><span style="color:var(--green-text);">100%</span></div>
+          <div style="height:8px;border-radius:999px;background:#E2E8F0;overflow:hidden;"><div style="width:100%;height:100%;background:var(--green);"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="vp-title">Khảo thí Tiếng Anh (Jaxtina)</div>
+      <div class="vp-sub">Bắt buộc hoàn thành đủ 100% bài KT định kỳ trước thi.</div>
+    </div>
+  </div>
+
+  <div class="vp-card card-3d" onclick="goTo('T4_3','zoom-in')" style="--indigo:var(--green);">
+    <div class="card-kicker"><span>PL8.1 • KỸ NĂNG MỀM (K24–K26)</span><span class="zoom-pill">Zoom 3D ↘</span></div>
+    <div class="vp-stage" style="background:linear-gradient(180deg,#ECF9F2 0%,#F8FAFC 100%);border-color:var(--green-border);">
+      <div style="width:100%;">
+        <div style="display:flex;height:28px;border-radius:10px;overflow:hidden;font-size:11px;font-weight:800;color:#FFFFFF;text-align:center;line-height:28px;gap:3px;">
+          <div style="flex:10;background:var(--cyan);">10%</div>
+          <div style="flex:40;background:var(--green);">40% Thực hành</div>
+          <div style="flex:50;background:#221258;">50% Cuối kỳ</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);margin-top:6px;">
+          <span>50% Quá trình (CC + TH)</span><span>Vấn đáp / Dự án</span>
+        </div>
+      </div>
+      <span class="chip red">✕ KHÔNG thi trắc nghiệm</span>
+      <span class="chip green">Đầu mối: Hoàng Thị Hậu</span>
+    </div>
+    <div>
+      <div class="vp-title">Khảo thí Kỹ năng mềm</div>
+      <div class="vp-sub">Đánh giá 100% qua thực hành, thuyết trình &amp; chấm chéo.</div>
+    </div>
+  </div>
+</div>
+</div>
       <div class="s-foot">
         <div><span class='arrow-tag'>Từ đặc thù môn học →</span> Không áp cứng công thức CNTT cho Ngoại ngữ &amp; Kỹ năng mềm, nhưng vẫn chung trục quản trị QLĐT &amp; VH.</div>
-        <div class="hint">Click từng khối để Zoom 3D</div>
+        <div class="hint">Click từng cột để Zoom 3D</div>
       </div>
     </section>
     <section class="slide" id="slide-T4_1" data-id="T4_1">
@@ -2010,81 +2166,59 @@ code {
     <section class="slide" id="slide-T5" data-id="T5">
       <div class="s-head">
         <div>
-          <div class="s-eyebrow red"><span class="dot"></span>TRẠM CHÍNH 5 / 7 • PHỤ LỤC 9 – 10 – 11 (ĐIỀU 13)</div>
+          <div class="s-eyebrow red"><span class="dot"></span>TRẠM CHÍNH 5 / 8 • PHỤ LỤC 9 – 10 – 11 (ĐIỀU 13)</div>
           <h1 class="s-title">Kiểm soát Rủi ro: Kỷ luật 4 Mức, Họp định kỳ & Nội quy SV</h1>
-          <div class="s-sub">Đã đồng bộ tuyệt đối giữa Điều 13 và Phụ lục 9, kèm SLA xử lý biên bản 01–02 ngày làm việc</div>
+          <div class="s-sub">Nhìn nhanh thang nhiệt 4 mức & luồng 4 bước biên bản — Click từng khối để Zoom 3D</div>
         </div>
         <div class="s-badge red">5 Slide con bên trong</div>
       </div>
       <div class="s-body">
-    <div class="radial-wrap">
-      <div class="radial-canvas" data-radial-hub="T5">
-        
-    <svg class="radial-svg" viewBox="0 0 1060 440" preserveAspectRatio="xMidYMid meet">
-      <circle cx="530" cy="220" r="142" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
-      <circle cx="530" cy="220" r="188" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
-      <line x1="530" y1="220" x2="170" y2="82" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="170" y2="346" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="890" y2="68" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="890" y2="222" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="890" y2="376" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
-      <circle class="orbit-glow" data-hub="T5" data-cy="220" data-r="142" cx="672" cy="220" r="7" fill="#E9A417"
-              style="filter: drop-shadow(0 0 8px rgba(233,164,23,0.9));" />
-    </svg>
-        <div class="radial-core red-core" style="top:220px;">
-          <div class="rc-tag">PHỤ LỤC 9–11</div>
-          <div class="rc-title">Kỷ luật & Vận hành</div>
-          <div class="rc-sub">5 Slide con 3D</div>
-        </div>
-        
-        <div class="sat-card c-red  card-3d" data-orbit-idx="0"
-             style="left:22px; top:28px;"
-             onclick="goTo('T5_1', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL9.1 • ĐIỀU 13</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Khung 4 Mức kỷ luật Sinh viên</div>
-          <div class="sat-d">−25% · −50% · Đình chỉ (0đ + Học lại) · Buộc thôi học.</div>
-        </div>
-        <div class="sat-card c-amber  card-3d" data-orbit-idx="1"
-             style="left:22px; top:292px;"
-             onclick="goTo('T5_2', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL9.2 • SLA 01–02 LV</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Quy trình 4 Bước xử lý vi phạm</div>
-          <div class="sat-d">Lập biên bản ký tên → Scan → Biên bản Online → QLĐT khóa sổ.</div>
-        </div>
-        <div class="sat-card c-indigo  card-3d" data-orbit-idx="2"
-             style="left:742px; top:14px;"
-             onclick="goTo('T5_3', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL9.3 • CÁN BỘ</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Khen thưởng & Chế tài Cán bộ</div>
-          <div class="sat-d">Phạt Quỹ chung Đào tạo 100k/200k/300k; đình chỉ vĩnh viễn nếu lộ đề.</div>
-        </div>
-        <div class="sat-card c-cyan  card-3d" data-orbit-idx="3"
-             style="left:742px; top:168px;"
-             onclick="goTo('T5_4', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL10.1 • ĐỊNH KỲ</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Họp đánh giá định kỳ & Họp khẩn</div>
-          <div class="sat-d">01 lần/tháng (Tuần thứ 2, 30 phút); họp khẩn khi lộ đề/sự cố.</div>
-        </div>
-        <div class="sat-card c-green  card-3d" data-orbit-idx="4"
-             style="left:742px; top:322px;"
-             onclick="goTo('T5_5', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">PL11.1 • SINH VIÊN</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">6 Quy tắc vàng phòng thi</div>
-          <div class="sat-d">Cẩm nang ngắn gọn dành cho SV trước – trong – sau ca thi.</div>
-        </div>
+<div style="display:flex;flex-direction:column;gap:clamp(12px,1.8vh,20px);width:100%;">
+  <!-- HÀNG TRÊN: 2 KHỐI TRỌNG TÂM KỶ LUẬT (PL9.1 & PL9.2) -->
+  <div class="grid-2">
+    <div class="card top-red clickable card-3d" onclick="goTo('T5_1','zoom-in')" style="min-height:clamp(195px,28vh,270px);justify-content:space-between;">
+      <div class="card-kicker"><span>PL9.1 • ĐIỀU 13 • KHUNG 4 MỨC SINH VIÊN</span><span class="zoom-pill">Zoom 3D ↘</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;height:96px;margin:6px 0;">
+        <div style="background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:9px;height:48%;display:flex;flex-direction:column;align-items:center;justify-content:center;"><strong style="font-size:13px;color:var(--amber-text);">−25%</strong><span style="font-size:10px;color:var(--muted);">Mức 1</span></div>
+        <div style="background:var(--cyan-soft);border:1px solid var(--cyan-border);border-radius:9px;height:66%;display:flex;flex-direction:column;align-items:center;justify-content:center;"><strong style="font-size:13px;color:var(--cyan-text);">−50%</strong><span style="font-size:10px;color:var(--muted);">Mức 2</span></div>
+        <div style="background:var(--red-soft);border:1px solid var(--red-border);border-radius:9px;height:84%;display:flex;flex-direction:column;align-items:center;justify-content:center;"><strong style="font-size:13px;color:var(--red);">0đ · HL</strong><span style="font-size:10px;color:var(--muted);">Mức 3</span></div>
+        <div style="background:var(--red);border-radius:9px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#FFFFFF;"><strong style="font-size:12px;">Thôi học</strong><span style="font-size:10px;opacity:0.88;">Mức 4</span></div>
       </div>
-    </div></div>
+      <div class="card-text">Đồng bộ 100% giữa Điều 13 &amp; Phụ lục 9 — thang mức phạt tăng dần rõ rệt.</div>
+    </div>
+
+    <div class="card top-amber clickable card-3d" onclick="goTo('T5_2','zoom-in')" style="min-height:clamp(195px,28vh,270px);justify-content:space-between;">
+      <div class="card-kicker"><span>PL9.2 • QUY TRÌNH 4 BƯỚC (exam_incidents)</span><span class="zoom-pill">Zoom 3D ↘</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0;">
+        <div style="background:#F8FAFC;border:1px solid var(--amber-border);border-radius:9px;padding:10px 6px;text-align:center;"><div style="font-size:10px;font-weight:800;color:var(--amber-text);">B1</div><div style="font-size:12px;font-weight:800;color:var(--indigo);margin-top:2px;">BB ký SV</div></div>
+        <div style="background:#F8FAFC;border:1px solid var(--cyan-border);border-radius:9px;padding:10px 6px;text-align:center;"><div style="font-size:10px;font-weight:800;color:var(--cyan-text);">B2</div><div style="font-size:12px;font-weight:800;color:var(--indigo);margin-top:2px;">Scan gửi</div></div>
+        <div style="background:#F8FAFC;border:1px solid var(--green-border);border-radius:9px;padding:10px 6px;text-align:center;"><div style="font-size:10px;font-weight:800;color:var(--green-text);">B3</div><div style="font-size:12px;font-weight:800;color:var(--indigo);margin-top:2px;">BB Online</div></div>
+        <div style="background:var(--red-soft);border:1px solid var(--red-border);border-radius:9px;padding:10px 6px;text-align:center;"><div style="font-size:10px;font-weight:800;color:var(--red);">B4</div><div style="font-size:12px;font-weight:800;color:var(--red);margin-top:2px;">QLĐT Lock</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="card-text">Chốt trạng thái <code>SUBMITTED → RESOLVED</code> trước T0.</span>
+        <span class="chip amber">SLA 01–02 LV</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HÀNG DƯỚI: 3 THẺ VẬN HÀNH & SINH VIÊN -->
+  <div class="grid-3">
+    <div class="mini-pic-card card-3d" onclick="goTo('T5_3','zoom-in')" style="min-height:clamp(110px,15vh,155px);flex-direction:column;align-items:flex-start;justify-content:space-between;">
+      <div style="display:flex;justify-content:space-between;width:100%;align-items:center;"><span class="chip indigo">PL9.3 • CÁN BỘ</span><span class="zoom-pill">Zoom 3D ↘</span></div>
+      <div><div style="font-size:15.5px;font-weight:900;color:var(--indigo);">Quỹ Đào tạo 100k · 200k · 300k</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Khen thưởng &amp; chế tài; đình chỉ vĩnh viễn nếu lộ đề.</div></div>
+    </div>
+    <div class="mini-pic-card mc-cyan card-3d" onclick="goTo('T5_4','zoom-in')" style="min-height:clamp(110px,15vh,155px);flex-direction:column;align-items:flex-start;justify-content:space-between;">
+      <div style="display:flex;justify-content:space-between;width:100%;align-items:center;"><span class="chip cyan">PL10.1 • ĐỊNH KỲ</span><span class="zoom-pill">Zoom 3D ↘</span></div>
+      <div><div style="font-size:15.5px;font-weight:900;color:var(--indigo);">Họp Tuần 2 hằng tháng (30')</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Họp khẩn khi lộ đề / Mức 4 (quyết định trong 24h).</div></div>
+    </div>
+    <div class="mini-pic-card mc-green card-3d" onclick="goTo('T5_5','zoom-in')" style="min-height:clamp(110px,15vh,155px);flex-direction:column;align-items:flex-start;justify-content:space-between;">
+      <div style="display:flex;justify-content:space-between;width:100%;align-items:center;"><span class="chip green">PL11.1 • SINH VIÊN</span><span class="zoom-pill">Zoom 3D ↘</span></div>
+      <div><div style="font-size:15.5px;font-weight:900;color:var(--indigo);">6 Quy tắc vàng Phòng thi</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Sớm 15' · LMS Connect · Không ĐT/AI · Phúc khảo 17h00.</div></div>
+    </div>
+  </div>
+</div>
+</div>
       <div class="s-foot">
         <div><span class='arrow-tag'>Từ răn đe đến minh bạch →</span> Mọi hành vi gian lận đều có quy trình 4 bước rõ chứng cứ và khóa sổ đúng thẩm quyền.</div>
         <div class="hint">Click từng khối để Zoom 3D</div>
@@ -2306,94 +2440,77 @@ code {
     <section class="slide" id="slide-T6" data-id="T6">
       <div class="s-head">
         <div>
-          <div class="s-eyebrow red"><span class="dot"></span>TRẠM CHÍNH 6 / 7 • NHÁNH PHỤ LỤC 6 (CHƯƠNG I – IV)</div>
-          <h1 class="s-title">Quy trình Thi bổ sung, Thi lại Ngay sau KQ & Học lại Hằng tháng</h1>
-          <div class="s-sub">Đã đồng bộ 100% với Quy trình Khảo thí V4 — click từng Chương để Zoom 3D vào chi tiết</div>
+          <div class="s-eyebrow red"><span class="dot"></span>TRẠM CHÍNH 6 / 8 • NHÁNH PHỤ LỤC 6 (CHƯƠNG I – IV)</div>
+          <h1 class="s-title">Phân luồng Sau T0: Thi bổ sung · Thi lại Ngay · Học lại Tháng</h1>
+          <div class="s-sub">Nhìn rõ 3 ngã rẽ ngay từ điểm công bố T0 — Bấm nút từng chương để Zoom 3D vào chi tiết</div>
         </div>
         <div class="s-badge red">6 Slide con bên trong</div>
       </div>
       <div class="s-body">
-    <div class="radial-wrap">
-      <div class="radial-canvas" data-radial-hub="T6">
-        
-    <svg class="radial-svg" viewBox="0 0 1060 440" preserveAspectRatio="xMidYMid meet">
-      <circle cx="530" cy="220" r="142" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
-      <circle cx="530" cy="220" r="188" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
-      <line x1="530" y1="220" x2="166" y2="68" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="166" y2="222" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="166" y2="376" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="68" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="222" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="376" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
-      <circle class="orbit-glow" data-hub="T6" data-cy="220" data-r="142" cx="672" cy="220" r="7" fill="#E9A417"
-              style="filter: drop-shadow(0 0 8px rgba(233,164,23,0.9));" />
-    </svg>
-        <div class="radial-core red-core" style="top:220px;">
-          <div class="rc-tag">NHÁNH PL 6</div>
-          <div class="rc-title">Thi lại & Học lại</div>
-          <div class="rc-sub">Chương I – IV</div>
-        </div>
-        
-        <div class="sat-card c-indigo  card-3d" data-orbit-idx="0"
-             style="left:18px; top:14px;"
-             onclick="goTo('T6_1', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">CHƯƠNG I • ĐIỀU 1–2</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Quy định chung & 3 Luồng rẽ</div>
-          <div class="sat-d">Phân luồng tự động từ T0: Thi bổ sung · Thi lại · Học lại.</div>
-        </div>
-        <div class="sat-card c-cyan  card-3d" data-orbit-idx="1"
-             style="left:18px; top:168px;"
-             onclick="goTo('T6_2', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">CHƯƠNG II • ĐIỀU 3–4</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Kiểm tra / Thi bổ sung (0đ)</div>
-          <div class="sat-d">Lý do bất khả kháng có minh chứng · Miễn lệ phí · Thi ghép.</div>
-        </div>
-        <div class="sat-card c-green  card-3d" data-orbit-idx="2"
-             style="left:18px; top:322px;"
-             onclick="goTo('T6_3', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">CHƯƠNG III.1 • ĐIỀU 5–7</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Timeline Thi lại ngay sau KQ</div>
-          <div class="sat-d">5 mốc: T0 → 17h00 T0+02 → T0+03 → T7/CN liền kề → T1.</div>
-        </div>
-        <div class="sat-card c-amber  card-3d" data-orbit-idx="3"
-             style="left:746px; top:14px;"
-             onclick="goTo('T6_4', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">CHƯƠNG III.2 • QUY TẮC</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Trần điểm C & Hoàn 100% phí</div>
-          <div class="sat-d">Thi lại trần 69/100; phúc khảo đạt hoàn 100% phí 300.000đ.</div>
-        </div>
-        <div class="sat-card c-red  card-3d" data-orbit-idx="4"
-             style="left:746px; top:168px;"
-             onclick="goTo('T6_5', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">CHƯƠNG IV.1 • ĐIỀU 8–9</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Chu trình Học lại hằng tháng</div>
-          <div class="sat-d">Trong tháng → Ngày 25 chốt DS → 26–cuối tháng → Thứ Hai tháng sau.</div>
-        </div>
-        <div class="sat-card c-indigo  card-3d" data-orbit-idx="5"
-             style="left:746px; top:322px;"
-             onclick="goTo('T6_6', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">CHƯƠNG IV.2 • VẬN HÀNH</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Mở lớp ≥10 SV, Hybrid & Không trần</div>
-          <div class="sat-d">Dưới 10 SV ghép/dời đợt · Học Hybrid · Tính điểm chuẩn không trần.</div>
-        </div>
+<div class="fork-wrap">
+  <div class="fork-root" onclick="goTo('T6_1','zoom-in')">
+    <div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;opacity:0.8;">CHƯƠNG I • ĐIỀU 1–2</div>
+    <div style="font-size:26px;font-weight:900;margin:6px 0;">KQ T0</div>
+    <div style="font-size:12px;opacity:0.9;line-height:1.4;">Phân luồng tự động thành 3 đối tượng</div>
+    <div style="margin-top:10px;font-size:11px;font-weight:800;color:#7DD3FC;">Zoom 3D Cây QĐ ↘</div>
+  </div>
+
+  <svg width="38" height="320" viewBox="0 0 38 320" style="overflow:visible;">
+    <path d="M 0 160 C 20 160, 18 52, 38 52" fill="none" stroke="#0099CC" stroke-width="2.5"/>
+    <path d="M 0 160 L 38 160" fill="none" stroke="#1F8A5B" stroke-width="2.5"/>
+    <path d="M 0 160 C 20 160, 18 268, 38 268" fill="none" stroke="#BC1425" stroke-width="2.5"/>
+  </svg>
+
+  <div class="fork-branches">
+    <!-- Nhánh 1: Thi bổ sung -->
+    <div class="fork-row">
+      <div>
+        <span class="chip cyan">CHƯƠNG II • 0 VNĐ</span>
+        <div style="font-size:17px;font-weight:900;color:var(--indigo);margin-top:5px;">Thi bổ sung</div>
       </div>
-    </div></div>
+      <div style="font-size:13px;color:var(--slate);line-height:1.45;">
+        Vắng thi do <strong>bất khả kháng</strong> có minh chứng · <strong>Miễn phí 0đ</strong> · Thi ghép T7/CN · <strong>Không trần điểm</strong>.
+      </div>
+      <div class="fork-pills">
+        <button class="fork-btn" onclick="goTo('T6_2','zoom-in')">C.II Điều kiện &amp; Tổ chức ↘</button>
+      </div>
+    </div>
+
+    <!-- Nhánh 2: Thi lại -->
+    <div class="fork-row fr-green">
+      <div>
+        <span class="chip green">CHƯƠNG III • 300.000đ</span>
+        <div style="font-size:17px;font-weight:900;color:var(--indigo);margin-top:5px;">Thi lại ngay sau KQ</div>
+      </div>
+      <div style="font-size:13px;color:var(--slate);line-height:1.45;">
+        <strong>T0 → 17h00 T0+02 → T0+03 → T7/CN liền kề → T1 (≤05 LV)</strong> · Trần điểm <strong>C (69/100)</strong> · Hoàn <strong>100% phí</strong> nếu PK đạt.
+      </div>
+      <div class="fork-pills">
+        <button class="fork-btn" onclick="goTo('T6_3','zoom-in')">C.III.1 5 Mốc ↘</button>
+        <button class="fork-btn" onclick="goTo('T6_4','zoom-in')">C.III.2 Trần C &amp; Hoàn phí ↘</button>
+      </div>
+    </div>
+
+    <!-- Nhánh 3: Học lại -->
+    <div class="fork-row fr-red">
+      <div>
+        <span class="chip red">CHƯƠNG IV • 400k / TC</span>
+        <div style="font-size:17px;font-weight:900;color:var(--indigo);margin-top:5px;">Học lại hằng tháng</div>
+      </div>
+      <div style="font-size:13px;color:var(--slate);line-height:1.45;">
+        Cấm thi / Mức 3 / Trượt thi lại · <strong>Ngày 25 chốt DS → 26–30 đóng phí → Thứ Hai tháng sau khai giảng</strong> · <strong>≥10 SV</strong> · Hybrid · Không trần.
+      </div>
+      <div class="fork-pills">
+        <button class="fork-btn" onclick="goTo('T6_5','zoom-in')">C.IV.1 Chu trình ↘</button>
+        <button class="fork-btn" onclick="goTo('T6_6','zoom-in')">C.IV.2 Mở lớp ≥10 SV ↘</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
       <div class="s-foot">
         <div><span class='arrow-tag'>Đột phá vận hành 2026 →</span> Thi lại gọn trong <strong>01 tuần sau T0</strong>; Học lại gom đợt cố định <strong>Thứ Hai đầu mỗi tháng</strong>.</div>
-        <div class="hint">Click từng Chương để Zoom 3D</div>
+        <div class="hint">Click gốc KQ T0 hoặc nút từng nhánh để Zoom 3D</div>
       </div>
     </section>
     <section class="slide" id="slide-T6_1" data-id="T6_1">
@@ -2669,47 +2786,70 @@ code {
     <section class="slide" id="slide-T7" data-id="T7">
       <div class="s-head">
         <div>
-          <div class="s-eyebrow indigo"><span class="dot"></span>TRẠM CHÍNH 7 / 7 • CHƯƠNG V – VI (CHỐT PHÊ DUYỆT)</div>
+          <div class="s-eyebrow indigo"><span class="dot"></span>TRẠM CHÍNH 7 / 8 • CHƯƠNG V – VI (CHỐT PHÊ DUYỆT)</div>
           <h1 class="s-title">Tài chính, Bảng mốc 11 STT & Đề xuất Phê duyệt Ban hành</h1>
-          <div class="s-sub">Bấm vào từng thẻ để Zoom 3D vào biểu phí, bảng 11 mốc có bộ lọc hoặc đề xuất tách quyền RBAC</div>
+          <div class="s-sub">Nhìn trực quan Thẻ tài khoản ACB, Bảng 11 mốc & Tách quyền RBAC — Click để Zoom 3D</div>
         </div>
         <div class="s-badge indigo">3 Slide con bên trong</div>
       </div>
       <div class="s-body">
-<div class="grid-3" style="margin-bottom:14px;">
-  <div class="card top-amber clickable card-3d" onclick="goTo('T7_1', 'zoom-in')">
+<div class="pillar-grid-3" style="margin-bottom:12px;">
+  <div class="vp-card card-3d" onclick="goTo('T7_1','zoom-in')" style="min-height:clamp(260px,40vh,370px);">
     <div class="card-kicker"><span>CHƯƠNG V.1 • ĐIỀU 10</span><span class="zoom-pill">Zoom 3D ↘</span></div>
-    <div class="big-num amber" style="font-size:26px;margin:6px 0;">0đ · 300k · 400k</div>
-    <div class="card-title">Biểu phí &amp; Tài khoản ACB</div>
-    <div class="card-text">STK <strong>50285888</strong> — Công ty TNHH Rikkei Academy (ACB) · Khung giờ CK <strong>07h00–17h00</strong> &amp; cú pháp chuẩn.</div>
+    <div class="vp-stage" style="background:linear-gradient(135deg,#221258 0%,#362080 100%);color:#FFFFFF;border:none;align-items:flex-start;padding:16px 18px;">
+      <div style="display:flex;justify-content:space-between;width:100%;font-size:10.5px;font-weight:800;opacity:0.82;"><span>NGÂN HÀNG ACB</span><span>07h00 – 17h00</span></div>
+      <div style="font-size:24px;font-weight:900;letter-spacing:0.08em;color:#FDE68A;margin:6px 0;">5028 5888</div>
+      <div style="font-size:11.5px;font-weight:700;opacity:0.92;">CÔNG TY TNHH RIKKEI ACADEMY</div>
+      <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,0.16);padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;">Bổ sung 0đ</span>
+        <span style="background:rgba(255,255,255,0.16);padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;">Thi lại 300k</span>
+        <span style="background:rgba(255,255,255,0.16);padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;">Học lại 400k/TC</span>
+      </div>
+    </div>
+    <div><div class="vp-title">Biểu phí &amp; Tài khoản ACB</div><div class="vp-sub">Cú pháp chuẩn &amp; quy định đối soát biên lai.</div></div>
   </div>
-  <div class="card top-cyan clickable card-3d" onclick="goTo('T7_2', 'zoom-in')">
+
+  <div class="vp-card vp-cyan card-3d" onclick="goTo('T7_2','zoom-in')" style="min-height:clamp(260px,40vh,370px);">
     <div class="card-kicker"><span>CHƯƠNG V.2 • ĐIỀU 11</span><span class="zoom-pill">Zoom 3D ↘</span></div>
-    <div class="big-num cyan" style="font-size:26px;margin:6px 0;">11 MỐC SLA</div>
-    <div class="card-title">Bảng Mốc Tổng hợp (11 STT)</div>
-    <div class="card-text">Toàn bộ lộ trình từ T0 → Thi lại → Học lại, kèm <strong>bộ lọc nhanh theo từng Đơn vị phụ trách</strong>.</div>
+    <div class="vp-stage" style="background:linear-gradient(180deg,#EDF8FC 0%,#F8FAFC 100%);border-color:var(--cyan-border);align-items:stretch;">
+      <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;">
+        <span class="chip indigo">Tất cả 11 STT</span><span class="chip cyan">QLĐT &amp; VH</span><span class="chip green">Bộ môn</span><span class="chip red">SV</span>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11px;color:var(--slate);display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;justify-content:space-between;"><strong>#03 Phúc khảo &amp; ĐK</strong><span style="color:var(--red);font-weight:700;">17h00 T0+02</span></div>
+        <div style="display:flex;justify-content:space-between;"><strong>#06 Tổ chức Thi lại</strong><span style="color:var(--green-text);font-weight:700;">T7/CN liền kề</span></div>
+        <div style="display:flex;justify-content:space-between;"><strong>#08 Chốt Học lại</strong><span style="color:var(--indigo);font-weight:700;">Ngày 25 tháng</span></div>
+      </div>
+    </div>
+    <div><div class="vp-title">Bảng Mốc Tổng hợp (11 STT)</div><div class="vp-sub">Có nút lọc tức thời theo từng đơn vị phụ trách.</div></div>
   </div>
-  <div class="card top-red clickable card-3d" onclick="goTo('T7_3', 'zoom-in')">
+
+  <div class="vp-card vp-red card-3d" onclick="goTo('T7_3','zoom-in')" style="min-height:clamp(260px,40vh,370px);">
     <div class="card-kicker"><span>CHƯƠNG VI • ĐIỀU 12–13</span><span class="zoom-pill">Zoom 3D ↘</span></div>
-    <div class="big-num red" style="font-size:26px;margin:6px 0;">4 VAI TRÒ</div>
-    <div class="card-title">Kiến nghị RBAC &amp; Phê duyệt</div>
-    <div class="card-text">Tách quyền hệ thống Khảo thí từ 2 vai trò rộng sang <strong>4 vai trò sạch</strong> &amp; Bảng ký ban hành 2026.</div>
+    <div class="vp-stage" style="background:linear-gradient(180deg,#FEF2F3 0%,#F8FAFC 100%);border-color:var(--red-border);">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="background:#FFFFFF;border:1px dashed var(--red);border-radius:9px;padding:8px 12px;text-align:center;"><strong style="font-size:14px;color:var(--red);">2 Role cũ</strong><div style="font-size:10px;color:var(--muted);">Đang gộp quyền</div></div>
+        <span style="font-size:18px;font-weight:900;color:var(--green-text);">→</span>
+        <div style="background:var(--green-soft);border:1.5px solid var(--green);border-radius:9px;padding:8px 12px;text-align:center;"><strong style="font-size:14px;color:var(--green-text);">4 Role sạch</strong><div style="font-size:10px;color:var(--indigo);">Chuẩn RBAC</div></div>
+      </div>
+      <span class="chip red">Phê duyệt: Nguyễn Duy Quang</span>
+    </div>
+    <div><div class="vp-title">Kiến nghị RBAC &amp; Phê duyệt</div><div class="vp-sub">Tách quyền hệ thống Khảo thí &amp; Bảng ký ban hành.</div></div>
   </div>
 </div>
-<div class="card top-indigo" style="padding:15px 20px;background:linear-gradient(135deg,#221258 0%,#2E1970 100%);color:#FFFFFF;border:none;">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+<div class="card top-indigo" style="padding:12px 18px;background:linear-gradient(135deg,#221258 0%,#2E1970 100%);color:#FFFFFF;border:none;min-height:auto;">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
     <div>
-      <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#7DD3FC;">ĐỀ XUẤT TRÌNH BAN LÃNH ĐẠO &amp; HỘI ĐỒNG PHÊ DUYỆT</div>
-      <div style="font-size:18px;font-weight:900;margin-top:4px;">Ban hành đồng thời Quy trình Khảo thí (V4) &amp; Quy trình Thi bổ sung, Thi lại, Học lại (2026)</div>
-      <div style="font-size:12.5px;opacity:0.86;margin-top:4px;">Áp dụng thống nhất trên toàn hệ thống PTIT • Đồng bộ 100% giữa văn bản Lark Docs, LMS và Hệ thống Khảo thí.</div>
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;color:#7DD3FC;">TRÌNH BAN LÃNH ĐẠO &amp; HỘI ĐỒNG PHÊ DUYỆT</div>
+      <div style="font-size:16px;font-weight:900;margin-top:2px;">Ban hành đồng thời Quy trình Khảo thí (V4) &amp; Quy trình Thi bổ sung, Thi lại, Học lại (2026)</div>
     </div>
-    <button class="nav-btn primary" style="height:38px;padding:0 16px;font-size:13px;" onclick="goTo('T7_3', 'zoom-in')">Xem Chi tiết Phê duyệt ↘</button>
+    <button class="nav-btn primary" style="height:36px;padding:0 15px;" onclick="goTo('T8', 'next')">Sang Trạm 8: Phân chia Phòng ban →</button>
   </div>
 </div>
 </div>
       <div class="s-foot">
         <div><span class='arrow-tag'>Sẵn sàng ban hành →</span> Toàn bộ 2 văn bản đã được đồng bộ, chuẩn hóa đầu mối và kiểm tra khớp hệ thống thực tế.</div>
-        <div class="hint">Click từng thẻ để Zoom 3D · <span class='kbd'>O</span> mở Bản đồ 3D</div>
+        <div class="hint">Click từng khối để Zoom 3D · <span class='kbd'>→</span> sang T8 Phòng ban</div>
       </div>
     </section>
     <section class="slide" id="slide-T7_1" data-id="T7_1">
@@ -2837,8 +2977,543 @@ code {
     </div>
     </div>
       <div class="s-foot">
-        <div><strong>Trân trọng cảm ơn Ban Lãnh đạo &amp; Hội đồng!</strong> Bấm <span class='kbd'>O</span> để xem lại Bản đồ 3D toàn bộ 38 màn hình.</div>
-        <div class="hint">Bấm <span class='kbd'>↑</span> về T7 · <span class='kbd'>Home</span> về Bìa T0</div>
+        <div><strong>Trân trọng cảm ơn Ban Lãnh đạo &amp; Hội đồng!</strong> Bấm <span class='kbd'>O</span> để xem Bản đồ 3D toàn bộ 44 màn hình.</div>
+        <div class="hint">Bấm <span class='kbd'>↑</span> về T7 · <span class='kbd'>→</span> sang T8 Phòng ban</div>
+      </div>
+    </section>
+    <section class="slide" id="slide-T8" data-id="T8">
+      <div class="s-head">
+        <div>
+          <div class="s-eyebrow red"><span class="dot"></span>TRẠM CHÍNH 8 / 8 • MASTER FLOW & PHÂN CHIA 5 PHÒNG BAN</div>
+          <h1 class="s-title">Phân chia Nhiệm vụ 5 Phòng ban & Đường ray Triển khai 4 Pha</h1>
+          <div class="s-sub">Bấm mốc trên Đường ray để mở Ngăn kéo chi tiết — hoặc chuyển sang tab Sổ tay 5 Phòng ban để Zoom 3D vào SOP Trước – Trong – Sau</div>
+        </div>
+        <div class="s-badge red">5 Slide SOP bên trong</div>
+      </div>
+      <div class="s-body">
+<div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <div class="t8-tabs">
+      <button class="t8-tab-btn active" onclick="switchT8('t8_flow', this)">1. Đường ray 4 Pha (Lọc 5 Phòng ban)</button>
+      <button class="t8-tab-btn" onclick="switchT8('t8_depts', this)">2. Sổ tay 5 Phòng ban (Zoom 3D SOP)</button>
+    </div>
+    <div id="t8FilterPills" style="display:flex;gap:5px;flex-wrap:wrap;">
+      <button class="f-btn active" onclick="filterT8Flow('all', this)">Tất cả 5 vị trí</button>
+      <button class="f-btn" onclick="filterT8Flow('qldt', this)">QLĐT &amp; VH</button>
+      <button class="f-btn" onclick="filterT8Flow('edtech', this)">EdTech</button>
+      <button class="f-btn" onclick="filterT8Flow('bomon', this)">4 Bộ môn</button>
+      <button class="f-btn" onclick="filterT8Flow('giamsat', this)">Giám sát</button>
+      <button class="f-btn" onclick="filterT8Flow('cbct', this)">CBCT</button>
+    </div>
+  </div>
+
+  <!-- PANE 1: MASTER FLOW 4 PHA -->
+  <div class="t8-pane active" id="t8_flow">
+    <div class="timeline-rail">
+      <div class="phase-col">
+        <div class="phase-hd"><div class="phase-num">PHA 01</div><div class="phase-name">Chuẩn bị &amp; Ra đề</div></div>
+        
+    <div class="ms-item" data-roles="edtech qldt" onclick="openDrawer('m1')">
+      <div class="ms-top"><span class="ms-time">T − 15 LV</span><span style="font-size:10px;color:var(--cyan-text);font-weight:700;">Cách làm →</span></div>
+      <div class="ms-title">Phân công cán bộ ra đề</div>
+      <div class="ms-roles">Trung tâm EdTech (Chủ trì)</div>
+    </div>
+    <div class="ms-item" data-roles="edtech bomon" onclick="openDrawer('m2')">
+      <div class="ms-top"><span class="ms-time">T − 07 LV</span><span style="font-size:10px;color:var(--cyan-text);font-weight:700;">Cách làm →</span></div>
+      <div class="ms-title">Soạn, thẩm định & test đề</div>
+      <div class="ms-roles">Trung tâm EdTech</div>
+    </div>
+    <div class="ms-item" data-roles="qldt edtech bomon" onclick="openDrawer('m3')">
+      <div class="ms-top"><span class="ms-time">T − 03 LV</span><span style="font-size:10px;color:var(--cyan-text);font-weight:700;">Cách làm →</span></div>
+      <div class="ms-title">Chốt R-point, khởi tạo ca & gán đề</div>
+      <div class="ms-roles">Phòng QLĐT & VH</div>
+    </div>
+    <div class="ms-item" data-roles="edtech bomon giamsat" onclick="openDrawer('m4')">
+      <div class="ms-top"><span class="ms-time">T − 01 giờ</span><span style="font-size:10px;color:var(--cyan-text);font-weight:700;">Cách làm →</span></div>
+      <div class="ms-title">Kiểm tra đồng bộ đề & LMS Connect</div>
+      <div class="ms-roles">Trung tâm EdTech</div>
+    </div>
+      </div>
+      <div class="phase-col ph-cyan">
+        <div class="phase-hd"><div class="phase-num">PHA 02</div><div class="phase-name">Ngày thi &amp; Coi thi</div></div>
+        
+    <div class="ms-item" data-roles="cbct giamsat edtech" onclick="openDrawer('m5')">
+      <div class="ms-top"><span class="ms-time">Trong ca thi</span><span style="font-size:10px;color:var(--cyan-text);font-weight:700;">Cách làm →</span></div>
+      <div class="ms-title">Coi thi 2 tầng & Xử lý vi phạm</div>
+      <div class="ms-roles">01 CBCT/phòng</div>
+    </div>
+    <div class="ms-item" data-roles="cbct giamsat qldt" onclick="openDrawer('m6')">
+      <div class="ms-top"><span class="ms-time">≤ 02 giờ sau ca</span><span style="font-size:10px;color:var(--cyan-text);font-weight:700;">Cách làm →</span></div>
+      <div class="ms-title">Nộp Báo cáo ca thi & Giám sát</div>
+      <div class="ms-roles">CBCT</div>
+    </div>
+      </div>
+      <div class="phase-col ph-red">
+        <div class="phase-hd"><div class="phase-num">PHA 03</div><div class="phase-name">Chấm, T0 &amp; Phúc khảo</div></div>
+        
+    <div class="ms-item" data-roles="bomon edtech qldt" onclick="openDrawer('m7')">
+      <div class="ms-top"><span class="ms-time">24h · 01 LV · 05 LV</span><span style="font-size:10px;color:var(--cyan-text);font-weight:700;">Cách làm →</span></div>
+      <div class="ms-title">Chấm (AI + GV), Kiểm duyệt ≥5% & BB</div>
+      <div class="ms-roles">4 Bộ môn</div>
+    </div>
+    <div class="ms-item" data-roles="qldt bomon" onclick="openDrawer('m8')">
+      <div class="ms-top"><span class="ms-time">17h00 T0+02 → T0+03</span><span style="font-size:10px;color:var(--cyan-text);font-weight:700;">Cách làm →</span></div>
+      <div class="ms-title">Phúc khảo & Đối soát LMS → KT</div>
+      <div class="ms-roles">Phòng QLĐT & VH</div>
+    </div>
+      </div>
+      <div class="phase-col ph-green">
+        <div class="phase-hd"><div class="phase-num">PHA 04</div><div class="phase-name">Sau T0: Thi lại &amp; Học lại</div></div>
+        
+    <div class="ms-item" data-roles="qldt cbct giamsat bomon" onclick="openDrawer('m9')">
+      <div class="ms-top"><span class="ms-time">T7 / CN liền kề</span><span style="font-size:10px;color:var(--cyan-text);font-weight:700;">Cách làm →</span></div>
+      <div class="ms-title">Thi lại (300k) & Thi bổ sung (0đ)</div>
+      <div class="ms-roles">QLĐT & VH</div>
+    </div>
+    <div class="ms-item" data-roles="qldt bomon edtech" onclick="openDrawer('m10')">
+      <div class="ms-top"><span class="ms-time">Ngày 25 → T2 tháng sau</span><span style="font-size:10px;color:var(--cyan-text);font-weight:700;">Cách làm →</span></div>
+      <div class="ms-title">Chu trình Học lại hằng tháng</div>
+      <div class="ms-roles">Phòng QLĐT & VH</div>
+    </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANE 2: 5 PHÒNG BAN NÂNG CẤP (ZOOM 3D VÀO SOP TRƯỚC - TRONG - SAU) -->
+  <div class="t8-pane" id="t8_depts">
+    <div class="grid-2" style="margin-bottom:12px;">
+      <div class="mini-pic-card card-3d" onclick="goTo('T8_1','zoom-in')" style="min-height:130px;">
+        <div>
+          <span class="chip indigo">VỊ TRÍ 01 • CHỦ TRÌ VẬN HÀNH</span>
+          <div style="font-size:17px;font-weight:900;color:var(--indigo);margin-top:6px;">Phòng QLĐT &amp; Vận hành</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Nguyễn Xuân Bách · Mai Xuân Chinh — <strong>17h00 · LOCK · Ngày 25</strong></div>
+        </div>
+        <span class="zoom-pill">Mở SOP 3D ↘</span>
+      </div>
+      <div class="mini-pic-card mc-cyan card-3d" onclick="goTo('T8_2','zoom-in')" style="min-height:130px;">
+        <div>
+          <span class="chip cyan">VỊ TRÍ 02 • CÔNG NGHỆ &amp; KHO ĐỀ</span>
+          <div style="font-size:17px;font-weight:900;color:var(--indigo);margin-top:6px;">Trung tâm EdTech</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Trần Minh Cường — <strong>T−15 LV → −01h · AI &amp; RBAC</strong></div>
+        </div>
+        <span class="zoom-pill">Mở SOP 3D ↘</span>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="mini-pic-card mc-green card-3d" onclick="goTo('T8_3','zoom-in')" style="min-height:140px;flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;justify-content:space-between;width:100%;"><span class="chip green">VỊ TRÍ 03</span><span class="zoom-pill">SOP 3D ↘</span></div>
+        <div><div style="font-size:16px;font-weight:900;color:var(--indigo);">4 Bộ môn &amp; Giảng viên</div><div style="font-size:12px;color:var(--muted);margin-top:3px;">CNTT · QTKD · Ngoại ngữ · KNM — <strong>Test đề ≥07 LV · Kiểm duyệt ≥5%</strong></div></div>
+      </div>
+      <div class="mini-pic-card mc-amber card-3d" onclick="goTo('T8_4','zoom-in')" style="min-height:140px;flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;justify-content:space-between;width:100%;"><span class="chip amber">VỊ TRÍ 04</span><span class="zoom-pill">SOP 3D ↘</span></div>
+        <div><div style="font-size:16px;font-weight:900;color:var(--indigo);">Cán bộ Giám sát ca thi</div><div style="font-size:12px;color:var(--muted);margin-top:3px;">01 CB / ca — <strong>Lập BB Online · Báo cáo ≤ 02 giờ</strong></div></div>
+      </div>
+      <div class="mini-pic-card mc-red card-3d" onclick="goTo('T8_5','zoom-in')" style="min-height:140px;flex-direction:column;align-items:flex-start;">
+        <div style="display:flex;justify-content:space-between;width:100%;"><span class="chip red">VỊ TRÍ 05</span><span class="zoom-pill">SOP 3D ↘</span></div>
+        <div><div style="font-size:16px;font-weight:900;color:var(--indigo);">Cán bộ Coi thi (CBCT)</div><div style="font-size:12px;color:var(--muted);margin-top:3px;">01 CB / phòng (20–45 SV) — <strong>Sớm 15' · BB ký SV · Báo cáo ≤ 02h</strong></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+      <div class="s-foot">
+        <div><span class='arrow-tag'>Rõ người · Rõ việc · Rõ hạn →</span> Bấm lọc theo từng vị trí để xem toàn bộ điểm chạm và deadline bắt buộc.</div>
+        <div class="hint">Click mốc mở Ngăn kéo · Tab 2 để Zoom 3D SOP</div>
+      </div>
+    </section>
+    <section class="slide" id="slide-T8_1" data-id="T8_1">
+      <div class="s-head">
+        <div>
+          <div class="s-eyebrow indigo"><span class="dot"></span>SOP TRIỂN KHAI • VỊ TRÍ 1 / 5</div>
+          <h1 class="s-title">SOP: Phòng Quản lý đào tạo & Vận hành (QLĐT & VH)</h1>
+          <div class="s-sub">Trưởng phòng: Nguyễn Xuân Bách · Đầu mối Khảo thí: Mai Xuân Chinh</div>
+        </div>
+        <div class="s-badge indigo">Độc quyền Khóa sổ</div>
+      </div>
+      <div class="s-body">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+      <button class="nav-btn up-btn" onclick="flipAllSub('T8_1')">↻ Lật mở / Thu gọn cả 3 thẻ</button>
+    </div>
+    <div class="flip-grid-3">
+        <div class="flip-card c-indigo" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>01 • TRƯỚC CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num " style="margin:8px 0 4px;">≥ 03 LV</div>
+                <div class="card-title">Chốt R-point, Bảo lãnh & Xếp ca</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip indigo">R-point ≥80</span><span class="chip indigo">20–45 SV/phòng</span><span class="chip indigo">01 CBCT/phòng</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip indigo">01 • TRƯỚC CA THI • ≥ 03 LV</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Chốt DS đủ ĐK dự thi từ LMS (R-point ≥80, CC ≥80%, BTVN ≥80%, E-learning ≤3).</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Duyệt Đơn Bảo lãnh thi trên <code>lms-student</code> (lưu log).</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Khởi tạo ca thi (20–45 SV/phòng), phân công 01 CBCT/phòng & 01 Giám sát/ca.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card c-cyan" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>02 • TRONG CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num cyan" style="margin:8px 0 4px;">01–02 LV</div>
+                <div class="card-title">Điều phối ca & Xử lý biên bản</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip cyan">Điều phối tổng</span><span class="chip cyan">exam_incidents</span><span class="chip cyan">Họp khẩn lộ đề</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip cyan">02 • TRONG CA THI • 01–02 LV</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Theo dõi điểm danh, điều phối thay thế CBCT khi có đột xuất.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Tiếp nhận Báo cáo ca thi & Báo cáo Giám sát trong ≤ 02 giờ.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Tổng hợp <code>exam_incidents</code>, trình Hội đồng duyệt (<code>SUBMITTED → RESOLVED</code>) trong 01–02 LV.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card c-red" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>03 • SAU CA & SAU T0</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num red" style="margin:8px 0 4px;">17h00 · Ngày 25</div>
+                <div class="card-title">Công bố T0, Phúc khảo, Thi lại & Học lại</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip red">Độc quyền Lock</span><span class="chip red">PK 17h00 T0+02</span><span class="chip red">Thi lại T7/CN</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip red">03 • SAU CA & SAU T0 • 17h00 · Ngày 25</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Đầu mối duy nhất công bố điểm T0/T1 & <strong>Khóa sổ (Lock)</strong>.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Đóng cổng phúc khảo đúng 17h00 T0+02 LV; đối soát <code>lms-student → exam_appeals</code>; trả KQ ≤ 17h00 T0+03 LV.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Tổ chức Thi lại/Bổ sung T7/CN liền kề; Ngày 25 chốt DS Học lại (≥10 SV), ra TKB ≥02 LV; họp định kỳ Tuần 2 (30').</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div></div></div>
+      <div class="s-foot">
+        <div><strong>Ranh giới quyền:</strong> Đơn vị duy nhất khóa sổ điểm trên LMS — không can thiệp kho đề mật EdTech.</div>
+        <div class="hint">Click thẻ để Lật 3D · <span class='kbd'>↑</span> về T8</div>
+      </div>
+    </section>
+    <section class="slide" id="slide-T8_2" data-id="T8_2">
+      <div class="s-head">
+        <div>
+          <div class="s-eyebrow cyan"><span class="dot"></span>SOP TRIỂN KHAI • VỊ TRÍ 2 / 5</div>
+          <h1 class="s-title">SOP: Trung tâm Giải pháp công nghệ EdTech</h1>
+          <div class="s-sub">Trưởng phòng: Trần Minh Cường · Hạ tầng: LMS, Khảo thí, LMS Connect, AI</div>
+        </div>
+        <div class="s-badge cyan">Chủ trì Kho đề mật</div>
+      </div>
+      <div class="s-body">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+      <button class="nav-btn up-btn" onclick="flipAllSub('T8_2')">↻ Lật mở / Thu gọn cả 3 thẻ</button>
+    </div>
+    <div class="flip-grid-3">
+        <div class="flip-card c-cyan" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>01 • TRƯỚC CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num cyan" style="margin:8px 0 4px;">≥ 15 LV → −01h</div>
+                <div class="card-title">Ra đề, Bảo mật & Đồng bộ ca</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip cyan">≥15 LV phân công</span><span class="chip cyan">Kho đề mật</span><span class="chip cyan">Đồng bộ −01h</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip cyan">01 • TRƯỚC CA THI • ≥ 15 LV → −01h</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>≥15 LV: Phân công ra đề theo kế hoạch thi của QLĐT & VH.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>≥07 LV: Phối hợp Bộ môn soạn barem, test đề & chuẩn bị đề dự phòng.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>≥03 LV → −01h: Gán đề bảo mật vào ca (lưu log 100%) & kiểm tra đồng bộ Simple Care / LMS Connect.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card c-indigo" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>02 • TRONG CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num " style="margin:8px 0 4px;">Trực 100% ca</div>
+                <div class="card-title">Trực kỹ thuật & Xuất Log tang chứng</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip indigo">LMS Connect</span><span class="chip indigo">Simple Care</span><span class="chip indigo">Đề dự phòng</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip indigo">02 • TRONG CA THI • Trực 100% ca</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Hỗ trợ kỹ thuật tức thời lỗi đăng nhập / mạng / hiển thị đề trên LMS Connect.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Trích xuất log giám sát (tắt LMS Connect, gian lận kỹ thuật) đính kèm <code>exam_incidents</code>.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Kích hoạt ngay đề dự phòng nếu phát sinh sự cố đề hoặc nghi lộ đề.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card c-green" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>03 • SAU CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num green" style="margin:8px 0 4px;">AI + RBAC 4 Role</div>
+                <div class="card-title">Chấm AI & Tách quyền hệ thống</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip green">ai_project_reviews</span><span class="chip green">RBAC 4 vai trò</span><span class="chip green">Lưu Log 100%</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip green">03 • SAU CA THI • AI + RBAC 4 Role</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Vận hành công cụ chấm hỗ trợ AI (<code>ai_project_reviews</code>) làm điểm tham khảo cho GV.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Đảm bảo đồng bộ thông suốt <code>lms-student</code> · <code>lms-admin</code> · <code>khaothi-admin</code>.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Triển khai tách quyền RBAC 4 vai trò sạch theo kiến nghị Hội đồng.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div></div></div>
+      <div class="s-foot">
+        <div><strong>Bảo mật tuyệt đối:</strong> Cấm tải đề lên QLĐT, cấm giao file gốc cho CBCT, cấm gửi qua chat cá nhân.</div>
+        <div class="hint">Click thẻ để Lật 3D · <span class='kbd'>↑</span> về T8</div>
+      </div>
+    </section>
+    <section class="slide" id="slide-T8_3" data-id="T8_3">
+      <div class="s-head">
+        <div>
+          <div class="s-eyebrow green"><span class="dot"></span>SOP TRIỂN KHAI • VỊ TRÍ 3 / 5</div>
+          <h1 class="s-title">SOP: 4 Bộ môn Chuyên môn & Giảng viên</h1>
+          <div class="s-sub">CNTT: Hồ Xuân Hùng · QTKD: Hoàng Thị Kim Oanh · Ngoại ngữ: Lò Thị Ngọc Anh, Giáp Thị Minh Hằng · KNM: Hoàng Thị Hậu</div>
+        </div>
+        <div class="s-badge green">Kiểm duyệt ≥ 5%</div>
+      </div>
+      <div class="s-body">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+      <button class="nav-btn up-btn" onclick="flipAllSub('T8_3')">↻ Lật mở / Thu gọn cả 3 thẻ</button>
+    </div>
+    <div class="flip-grid-3">
+        <div class="flip-card c-green" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>01 • TRƯỚC CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num green" style="margin:8px 0 4px;">≥ 07 LV</div>
+                <div class="card-title">Thẩm định, Test đề & KT Giữa môn</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip green">Giải thử đề</span><span class="chip green">Hackathon 20%</span><span class="chip green">Chuẩn đặc thù</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip green">01 • TRƯỚC CA THI • ≥ 07 LV</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>≥07 LV: Thẩm định chuyên môn, giải thử (test đề) & chốt barem bám CLO.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Tổ chức & nhập điểm KT giữa học phần (20%) lên LMS đúng hạn.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Giám sát đặc thù: Riki (&gt;90% CC, ≥70đ) · Jaxtina (≥80% CC, 100% KT) · KNM (50–50, không trắc nghiệm).</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card c-cyan" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>02 • TRONG CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num cyan" style="margin:8px 0 4px;">Vấn đáp · Đề thi</div>
+                <div class="card-title">Hỗ trợ đề & Chấm vấn đáp chéo</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip cyan">Chấm chéo</span><span class="chip cyan">Rubric chuẩn</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip cyan">02 • TRONG CA THI • Vấn đáp · Đề thi</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Phối hợp EdTech xử lý ngay nếu có sai sót chuyên môn trong đề thi.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Chấm chéo môn Vấn đáp / Bảo vệ dự án theo phân công (không chấm lớp mình dạy khi quy định).</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Nhập điểm & nhận xét trực tiếp lên hệ thống theo Rubric.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card c-red" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>03 • SAU CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num red" style="margin:8px 0 4px;">≤ 01 / 05 LV</div>
+                <div class="card-title">Chấm (AI+GV), Kiểm duyệt & Phúc khảo</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip red">GV xác nhận AI</span><span class="chip red">Kiểm duyệt ≥5%</span><span class="chip red">PK ≤ 17h00 T0+03</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip red">03 • SAU CA THI • ≤ 01 / 05 LV</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Chấm đúng hạn: Dự án/TH/Vấn đáp ≤01 LV · Tự luận ≤05 LV (TN máy 24h).</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span><strong>Bắt buộc GV rà soát &amp; xác nhận</strong> điểm tham khảo từ AI.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Kiểm duyệt mẫu <strong>≥ 5%</strong> số bài; chấm phúc khảo độc lập kịp mốc <strong>≤ 17h00 T0+03 LV</strong>.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div></div></div>
+      <div class="s-foot">
+        <div><strong>Chuẩn học thuật:</strong> Trách nhiệm chuyên môn 100% thuộc về Giảng viên &amp; Bộ môn.</div>
+        <div class="hint">Click thẻ để Lật 3D · <span class='kbd'>↑</span> về T8</div>
+      </div>
+    </section>
+    <section class="slide" id="slide-T8_4" data-id="T8_4">
+      <div class="s-head">
+        <div>
+          <div class="s-eyebrow amber"><span class="dot"></span>SOP TRIỂN KHAI • VỊ TRÍ 4 / 5</div>
+          <h1 class="s-title">SOP: Cán bộ Giám sát ca thi</h1>
+          <div class="s-sub">Định mức: 01 Cán bộ Giám sát / ca thi · Phụ trách: Cán bộ giám sát</div>
+        </div>
+        <div class="s-badge amber">Giám sát Cấp 2</div>
+      </div>
+      <div class="s-body">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+      <button class="nav-btn up-btn" onclick="flipAllSub('T8_4')">↻ Lật mở / Thu gọn cả 3 thẻ</button>
+    </div>
+    <div class="flip-grid-3">
+        <div class="flip-card c-amber" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>01 • TRƯỚC CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num amber" style="margin:8px 0 4px;">T − 30 phút</div>
+                <div class="card-title">Nhận lịch ca & Kiểm tra kết nối</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip amber">01 CB / ca thi</span><span class="chip amber">DS phòng thi</span><span class="chip amber">Kênh CBCT–EdTech</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip amber">01 • TRƯỚC CA THI • T − 30 phút</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Rà soát toàn bộ DS phòng thi (offline &amp; online) và CBCT phụ trách.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Kiểm tra tài khoản <code>khaothi-admin</code> và kênh liên lạc khẩn với CBCT + EdTech.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Xác nhận với EdTech rằng đề đã đồng bộ sẵn sàng trước giờ thi 01 giờ.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card c-red" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>02 • TRONG CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num red" style="margin:8px 0 4px;">Lập BB Online</div>
+                <div class="card-title">Giám sát toàn ca & Số hóa Biên bản</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip red">Giám sát trực tiếp/onl</span><span class="chip red">exam_incidents</span><span class="chip red">Scan + Log IT</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip red">02 • TRONG CA THI • Lập BB Online</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Giám sát toàn bộ các phòng thi trong ca; hỗ trợ CBCT xử lý sự cố phát sinh.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Nhận ảnh chụp/scan biên bản giấy (có chữ ký SV) từ CBCT ngay khi có vi phạm.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Lập <strong>Biên bản Online (<code>exam_incidents</code>)</strong> trên <code>khaothi-admin</code> kèm ảnh scan &amp; log kỹ thuật.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card c-green" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>03 • SAU CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num green" style="margin:8px 0 4px;">SLA ≤ 02 giờ</div>
+                <div class="card-title">Nộp Báo cáo tổng quát ca giám sát</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip green">Báo cáo điện tử</span><span class="chip green">≤ 02h / cuối ngày</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip green">03 • SAU CA THI • SLA ≤ 02 giờ</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Đối chiếu tình trạng nộp bài &amp; hoàn thành báo cáo của tất cả CBCT trong ca.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Nộp <strong>Báo cáo tổng quát ca giám sát</strong> trên Hệ thống Khảo thí trong <strong>≤ 02 giờ</strong>.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Bàn giao hồ sơ sự cố cho QLĐT &amp; VH xử lý đúng SLA 01–02 LV.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div></div></div>
+      <div class="s-foot">
+        <div><strong>Độc lập giám sát:</strong> Đảm bảo số hóa kịp thời 100% biên bản vi phạm lên Hệ thống Khảo thí.</div>
+        <div class="hint">Click thẻ để Lật 3D · <span class='kbd'>↑</span> về T8</div>
+      </div>
+    </section>
+    <section class="slide" id="slide-T8_5" data-id="T8_5">
+      <div class="s-head">
+        <div>
+          <div class="s-eyebrow red"><span class="dot"></span>SOP TRIỂN KHAI • VỊ TRÍ 5 / 5</div>
+          <h1 class="s-title">SOP: Cán bộ Coi thi (CBCT)</h1>
+          <div class="s-sub">Định mức: 01 Cán bộ Coi thi / phòng · Sĩ số chuẩn: 20–45 SV/phòng</div>
+        </div>
+        <div class="s-badge red">01 CB / Phòng</div>
+      </div>
+      <div class="s-body">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+      <button class="nav-btn up-btn" onclick="flipAllSub('T8_5')">↻ Lật mở / Thu gọn cả 3 thẻ</button>
+    </div>
+    <div class="flip-grid-3">
+        <div class="flip-card c-indigo" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>01 • TRƯỚC CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num " style="margin:8px 0 4px;">T − 15 phút</div>
+                <div class="card-title">Điểm danh, Kiểm tra thẻ & LMS Connect</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip indigo">Có mặt sớm 15'</span><span class="chip indigo">Thẻ SV / CCCD</span><span class="chip indigo">Cấm file đề gốc</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip indigo">01 • TRƯỚC CA THI • T − 15 phút</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Có mặt trước giờ thi ≥15 phút, ổn định vị trí ngồi giãn cách.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Kiểm tra thẻ SV/CCCD, đối chiếu SBD &amp; điểm danh thí sinh.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Rà soát ứng dụng <strong>LMS Connect</strong>; tuyệt đối <strong>không nhận file đề gốc</strong>.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card c-red" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>02 • TRONG CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num red" style="margin:8px 0 4px;">BB ký SV ngay</div>
+                <div class="card-title">Giám sát phòng & Lập biên bản tại chỗ</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip red">Bắt buộc SV ký</span><span class="chip red">Mức 3–4 thu bài</span><span class="chip red">Scan gửi Giám sát</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip red">02 • TRONG CA THI • BB ký SV ngay</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Bao quát phòng thi; nhắc nhở rõ lần 1/2 (trao đổi sau 2 lần nhắc → Mức 2 trừ 50%).</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span><strong>Bắt buộc lập Biên bản giấy tại chỗ có chữ ký SV</strong> (Mức 3–4 thu bài, mời rời phòng ngay).</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Scan/chụp ảnh rõ nét biên bản (kèm tang chứng) gửi ngay cho <strong>Cán bộ Giám sát</strong>.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card c-green" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div class="card-kicker"><span>03 • SAU CA THI</span><span class="zoom-pill">Lật 3D ↻</span></div>
+                <div class="big-num green" style="margin:8px 0 4px;">SLA ≤ 02 giờ</div>
+                <div class="card-title">Xác nhận nộp bài & Báo cáo ca thi</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><span class="chip green">100% SV nộp bài</span><span class="chip green">Báo cáo ≤ 02h</span><span class="chip green">khaothi-admin</span></div>
+              </div>
+              <div style="font-size:11.8px;color:var(--muted);border-top:1px solid #EEF2F7;padding-top:9px;">Click thẻ để lật 3D xem Checklist (3 bước)</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="card-kicker"><span class="chip green">03 • SAU CA THI • SLA ≤ 02 giờ</span><span class="zoom-pill">↺</span></div>
+                <ul class="check-list"><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Chỉ cho SV rời phòng khi hệ thống xác nhận <strong>nộp bài thành công 100%</strong>.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Bàn giao đầy đủ biên bản giấy (nếu có) theo hướng dẫn của Giám sát.</span></li><li class="check-item" onclick="toggleChk(this, event)"><input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked', this.checked);" /><span>Nộp <strong>Báo cáo ca thi</strong> trên <code>khaothi-admin</code> trong vòng <strong>≤ 02 giờ</strong> sau ca thi.</span></li></ul>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">Tick trực tiếp vào ô vuông để kiểm tra tiến độ</div>
+            </div>
+          </div>
+        </div></div></div>
+      <div class="s-foot">
+        <div><strong>Kỷ luật cán bộ:</strong> Đi muộn hoặc nộp báo cáo trễ SLA áp dụng Quỹ chung Đào tạo (100k/200k/300k) hoặc đình chỉ coi thi.</div>
+        <div class="hint">Click thẻ để Lật 3D · <span class='kbd'>↑</span> về T8</div>
       </div>
     </section>
   </main>
@@ -2849,13 +3524,30 @@ code {
       <div class="ov-head">
         <div>
           <div style="font-size:11px;font-weight:800;color:var(--red);letter-spacing:0.06em;">BẢN ĐỒ TRÌNH CHIẾU 3D PHÂN CẤP</div>
-          <h2 style="font-size:20px;font-weight:900;color:var(--indigo);margin-top:2px;">8 Trạm chính &amp; 30 Slide con (T0 → T7)</h2>
+          <h2 style="font-size:20px;font-weight:900;color:var(--indigo);margin-top:2px;">9 Trạm chính &amp; 35 Slide con (T0 → T8)</h2>
         </div>
         <button class="nav-btn" onclick="closeOverview()">✕ Đóng (Esc)</button>
       </div>
       <div class="ov-grid" id="ovGrid"></div>
     </div>
   </div>
+
+  <!-- Slide-over Detail Drawer (T8 Master Flow) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="detailDrawer" aria-label="Chi tiết triển khai">
+    <div class="dr-head">
+      <div>
+        <div id="drPhase" style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;"></div>
+        <div id="drTime" class="chip red" style="margin:6px 0;"></div>
+        <h2 id="drTitle" style="font-size:19px;font-weight:900;color:var(--indigo);line-height:1.25;"></h2>
+      </div>
+      <button class="nav-btn" onclick="closeDrawer()" aria-label="Đóng">✕</button>
+    </div>
+    <div class="dr-block"><h4>Đơn vị &amp; Vị trí thực hiện</h4><div id="drRoles" style="font-size:13.2px;font-weight:700;color:var(--indigo);"></div></div>
+    <div class="dr-block"><h4>Hệ thống / Công cụ thao tác</h4><div id="drPortal" style="font-size:12.8px;font-weight:600;color:var(--cyan-text);"></div></div>
+    <div class="dr-block"><h4>Hướng dẫn triển khai chi tiết</h4><ul id="drSteps"></ul></div>
+    <div class="dr-block" style="background:var(--red-soft);border-color:var(--red-border);"><h4 style="color:var(--red);">Nguyên tắc bắt buộc</h4><div id="drRule" style="font-size:12.8px;font-weight:600;color:#8A111D;"></div></div>
+  </aside>
 
   <script>
 const RIKKEI_LOGO = "data:image/png;base64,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emVl5WJd13cBwMH+nNLXJg7k5uZqLpeLjRkzpujw4cP1siynVFdXj0xOTiYiEtva2tJlWdY0TRNaWlrSxowZQwAAH3zwwdioqChCxAMAUG00Gi/y+XwQExMTGDt27A0zZ85cEx74UStWrFhZU1MzLioq6vcAMLuhoWH29u3br6ivr/cnJibO++EPf7gu8j4fffTRJbW1tR/Lspzj8XjObW5u7hJFkbxeLw8GgxUXXXTRi6NGjfobESWtXLnyF9XV1fzCCy/ce/HFF2dF2qiqqrp1//79r+/YsSNZURTR7XbziOmvoKCA5eXl6dXV1X8uLi5+UNd1febMmU9Omzbtt+EJZO+///5ySZKu4p8NYOKqqlJzc3MoIyNj62WXXfaaw+F4+9prr13g8Xi+5/F41JkzZ3531qxZyyLi0oEDBwp37949u7m5+XlETDt27NgOg8Hw0MMPP/znSLuNjY3fKykpKaiqqkpYvXq1Gn5WRLnni4uLu2HevHlrI6fihg0blpeVlV0lCMIwp9P56m233fbTSFvbt29fuHv37ju6u7tvBYDf1dXVtVVVVcXHxsbyiy+++OGEhIQ3AQBEUYTm5uYrwiZRvV/1Y9Htdqu33377/Pb29hmHDh1qi4+P//5tt91W2A8o4urq6kYHAoFxmzdvXrlnzx512rRpTZdccslViHgQAEBRlPNXrFixvKmp6Vyfz7eRiK7461//2o2Ims1m4xkZGSsmTJhwfUS03L59+4Hdu3dP6u3tTWSMue+66658QRBA13XYsmXL/ceOHfvL0aNHU4YPH86JKHbdunVrKyoqpqSnp9fPnj37ishzm5ubE1avXr2ppaVl3KFDh37idrv/np+fLwCAnpeXpxORdOmll37P4/E809HR8cuurq7qyy+/fFJYDAGfzzcfAIhzbgCAY5mZmU/Fx8cXy7K84dChQ+/2lTQXPucSHP4fMcZEIoIjR478yuPxpPv9/qb09PSLrrrqqqPhsUvZtWvXqr17946HvsKK309OThYgnBfxawMBROQul4vZ7fbt69evV6qqqiAQCAyPyIKCIFgmTJggdnZ26h6Px0pE8T6fj7333num6OhotNlsDYjYsnz5covP54Po6Gjf7Nmz17hcLhYdHS0hYvXOnTsP9/b2TigvL9cAACoqKiarqhptt9v9EydOlNatWzeHc46MMSIiCgaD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";
@@ -2906,8 +3598,17 @@ const TREE = [
     { id: "T7_1", label: "C.V.1 Biểu phí & ACB 50285888" },
     { id: "T7_2", label: "C.V.2 Bảng mốc 11 STT (Bộ lọc)" },
     { id: "T7_3", label: "C.VI Kiến nghị RBAC & Phê duyệt" }
+  ]},
+  { id: "T8", label: "T8. Master Flow & 5 Phòng ban", short: "T8. Phòng ban", branch: "pl6", subs: [
+    { id: "T8_1", label: "SOP 1: Phòng QLĐT & Vận hành" },
+    { id: "T8_2", label: "SOP 2: Trung tâm EdTech" },
+    { id: "T8_3", label: "SOP 3: 4 Bộ môn & Giảng viên" },
+    { id: "T8_4", label: "SOP 4: Cán bộ Giám sát ca thi" },
+    { id: "T8_5", label: "SOP 5: Cán bộ Coi thi (01 CB/phòng)" }
   ]}
 ];
+
+const DRAWER_DATA = {"m1": {"time": "T − 15 LV", "title": "Phân công cán bộ ra đề", "phase": "Pha 1 • Chuẩn bị & Ra đề", "roles": ["edtech", "qldt"], "role_labels": "Trung tâm EdTech (Chủ trì) · Phòng QLĐT & VH", "portal": "Lark Base Lịch thi_PTIT · Kho đề mật", "steps": ["Phòng QLĐT & VH chốt kế hoạch thi dự kiến của học kỳ.", "Trung tâm EdTech phân công cán bộ soạn đề & thông báo DS chính thức."], "rule": "Mọi đầu mối ra đề phải xác nhận trên hệ thống, không giao miệng."}, "m2": {"time": "T − 07 LV", "title": "Soạn, thẩm định & test đề", "phase": "Pha 1 • Chuẩn bị & Ra đề", "roles": ["edtech", "bomon"], "role_labels": "Trung tâm EdTech · 4 Bộ môn", "portal": "Kho đề mật EdTech", "steps": ["Soạn ma trận đề, đáp án, barem bám sát chuẩn đầu ra (CLO).", "Bộ môn giải thử (test đề), hoàn thiện đề chính thức + đề dự phòng."], "rule": "Đề thi bắt buộc qua bước giải thử của Bộ môn trước khi bàn giao."}, "m3": {"time": "T − 03 LV", "title": "Chốt R-point, khởi tạo ca & gán đề", "phase": "Pha 1 • Chuẩn bị & Ra đề", "roles": ["qldt", "edtech", "bomon"], "role_labels": "Phòng QLĐT & VH · EdTech · 4 Bộ môn", "portal": "lms-admin · khaothi-admin", "steps": ["QLĐT & VH chốt DS dự thi từ LMS (R-point ≥80, CC ≥80%, BTVN ≥80%, E-learning ≤3) & xét Bảo lãnh thi.", "Khởi tạo ca (20–45 SV/phòng), phân công 01 CBCT/phòng & 01 Giám sát/ca; EdTech gán đề bảo mật."], "rule": "Tuyệt đối KHÔNG tải đề lên QLĐT và KHÔNG giao file gốc cho CBCT."}, "m4": {"time": "T − 01 giờ", "title": "Kiểm tra đồng bộ đề & LMS Connect", "phase": "Pha 1 • Chuẩn bị & Ra đề", "roles": ["edtech", "bomon", "giamsat"], "role_labels": "Trung tâm EdTech · Bộ môn · Giám sát ca thi", "portal": "Simple Care / LMS Connect", "steps": ["Kiểm tra đề đã gán đúng ca và sẵn sàng trên LMS Connect trước giờ thi ≥ 01 giờ.", "Giám sát rà soát DS phòng thi & kênh liên lạc khẩn với CBCT + EdTech."], "rule": "Xử lý xong mọi lỗi đồng bộ trước khi SV vào phòng (T − 15 phút)."}, "m5": {"time": "Trong ca thi", "title": "Coi thi 2 tầng & Xử lý vi phạm", "phase": "Pha 2 • Ngày thi & Coi thi", "roles": ["cbct", "giamsat", "edtech"], "role_labels": "01 CBCT/phòng · 01 Giám sát/ca · Trực kỹ thuật EdTech", "portal": "LMS Connect · khaothi-admin", "steps": ["CBCT điểm danh, kiểm tra thẻ & LMS Connect; vi phạm bắt buộc lập biên bản giấy có chữ ký SV (Mức 3–4 thu bài ngay).", "CBCT scan rõ nét gửi Giám sát → Giám sát lập exam_incidents online kèm log EdTech."], "rule": "Mọi mức kỷ luật đều bắt buộc có biên bản ký tên SV."}, "m6": {"time": "≤ 02 giờ sau ca", "title": "Nộp Báo cáo ca thi & Giám sát", "phase": "Pha 2 • Ngày thi & Coi thi", "roles": ["cbct", "giamsat", "qldt"], "role_labels": "CBCT · Cán bộ Giám sát → Phòng QLĐT & VH", "portal": "khaothi-admin.rikkei.edu.vn", "steps": ["CBCT xác nhận 100% SV nộp bài thành công, nộp Báo cáo ca thi điện tử trong ≤ 02 giờ.", "Cán bộ Giám sát nộp Báo cáo tổng quát ca giám sát trong ≤ 02 giờ (hoặc cuối ngày)."], "rule": "Điểm mới Điều 8: Không để tồn đọng sự cố ca thi sang ngày hôm sau."}, "m7": {"time": "24h · 01 LV · 05 LV", "title": "Chấm (AI + GV), Kiểm duyệt ≥5% & BB", "phase": "Pha 3 • Chấm, T0 & Phúc khảo", "roles": ["bomon", "edtech", "qldt"], "role_labels": "4 Bộ môn · EdTech · Phòng QLĐT & VH", "portal": "khaothi-admin · ai_project_reviews · exam_incidents", "steps": ["TN máy 24h; Dự án/TH/Vấn đáp ≤01 LV; Tự luận ≤05 LV. Điểm AI chỉ tham khảo — bắt buộc GV xác nhận.", "Bộ môn kiểm duyệt ≥5%; QLĐT & VH duyệt exam_incidents (01–02 LV) trước công bố T0."], "rule": "Phòng QLĐT & VH là đầu mối duy nhất công bố điểm T0 và Khóa sổ (Lock)."}, "m8": {"time": "17h00 T0+02 → T0+03", "title": "Phúc khảo & Đối soát LMS → KT", "phase": "Pha 3 • Chấm, T0 & Phúc khảo", "roles": ["qldt", "bomon"], "role_labels": "Phòng QLĐT & VH · 4 Bộ môn", "portal": "lms-student → exam_appeals", "steps": ["SV nộp đơn phúc khảo & ĐK thi lại trên lms-student đến đúng 17h00 T0+02 LV.", "QLĐT & VH đối soát sang exam_appeals chống sót đơn; Bộ môn chấm độc lập trả KQ ≤ 17h00 T0+03 LV."], "rule": "Giờ cắt 17h00 cố định đảm bảo Bộ môn có trọn 01 LV chấm phúc khảo."}, "m9": {"time": "T7 / CN liền kề", "title": "Thi lại (300k) & Thi bổ sung (0đ)", "phase": "Pha 4 • Sau T0 (Thi lại & Học lại)", "roles": ["qldt", "cbct", "giamsat", "bomon"], "role_labels": "QLĐT & VH · CBCT · Giám sát · 4 Bộ môn", "portal": "LMS Connect · khaothi-admin", "steps": ["Thi ghép Thi lại & Thi bổ sung cuối tuần liền kề sau T0+03 LV (20–45 SV/phòng).", "Công bố T1 trong ≤05 LV (TN máy 24h). Thi lại trần C (69/100); hoàn 100% phí nếu PK đạt."], "rule": "Trượt thi lại / Cấm thi / Mức 3 chuyển thẳng DS Học lại."}, "m10": {"time": "Ngày 25 → T2 tháng sau", "title": "Chu trình Học lại hằng tháng", "phase": "Pha 4 • Sau T0 (Thi lại & Học lại)", "roles": ["qldt", "bomon", "edtech"], "role_labels": "Phòng QLĐT & VH · 4 Bộ môn · EdTech", "portal": "lms-student · lms-admin", "steps": ["Ngày 25 hằng tháng: chốt DS học lại (≥10 SV/lớp; dưới 10 ghép/dời đợt).", "26–cuối tháng đóng 400k/TC, ra TKB ≥02 LV → Thứ Hai đầu tháng sau khai giảng Hybrid (không trần điểm)."], "rule": "Lớp học lại vẫn giữ điều kiện CC ≥80% & R-point ≥80."}};
 
 // Build lookup map
 const NODE_MAP = {};
@@ -2971,6 +3672,7 @@ function goTo(targetId, mode = "auto") {
   currentId = targetId;
   updateTaskbar();
   closeOverview();
+  closeDrawer();
 }
 
 function stepPrev() {
@@ -3130,13 +3832,71 @@ function init3DTilt() {
   });
 }
 
+// T8 Master Flow, 5-Role Filter, 3D Flip SOP & Slide-over Drawer
+function switchT8(paneId, btn) {
+  document.querySelectorAll(".t8-tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".t8-pane").forEach(p => p.classList.toggle("active", p.id === paneId));
+  const fp = document.getElementById("t8FilterPills");
+  if (fp) fp.style.display = paneId === "t8_flow" ? "flex" : "none";
+}
+
+function filterT8Flow(role, btn) {
+  document.querySelectorAll("#t8FilterPills .f-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll("#t8_flow .ms-item").forEach(item => {
+    const roles = (item.dataset.roles || "").split(" ");
+    item.classList.remove("dimmed", "lit");
+    if (role !== "all") {
+      if (roles.includes(role)) item.classList.add("lit");
+      else item.classList.add("dimmed");
+    }
+  });
+}
+
+function flipAllSub(sid) {
+  const cards = document.querySelectorAll(`#slide-${sid} .flip-card`);
+  const anyUnflipped = Array.from(cards).some(c => !c.classList.contains("flipped"));
+  cards.forEach(c => c.classList.toggle("flipped", anyUnflipped));
+}
+
+function toggleChk(li, e) {
+  e.stopPropagation();
+  const cb = li.querySelector("input[type='checkbox']");
+  if (e.target !== cb) cb.checked = !cb.checked;
+  li.classList.toggle("checked", cb.checked);
+}
+
+function openDrawer(key) {
+  const d = DRAWER_DATA[key];
+  if (!d) return;
+  document.getElementById("drPhase").textContent = d.phase;
+  document.getElementById("drTime").textContent = d.time;
+  document.getElementById("drTitle").textContent = d.title;
+  document.getElementById("drRoles").textContent = d.role_labels;
+  document.getElementById("drPortal").textContent = d.portal;
+  document.getElementById("drSteps").innerHTML = d.steps.map(s => `<li>${s}</li>`).join("");
+  document.getElementById("drRule").textContent = d.rule;
+  document.getElementById("drawerBackdrop").classList.add("open");
+  document.getElementById("detailDrawer").classList.add("open");
+}
+
+function closeDrawer() {
+  const bd = document.getElementById("drawerBackdrop");
+  const dr = document.getElementById("detailDrawer");
+  if (bd) bd.classList.remove("open");
+  if (dr) dr.classList.remove("open");
+}
+
 // Keyboard shortcuts
 document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); stepNext(); }
   else if (e.key === "ArrowLeft") { e.preventDefault(); stepPrev(); }
   else if (e.key === "ArrowUp" || e.key === "Escape") {
+    const dr = document.getElementById("detailDrawer");
     const m = document.getElementById("overviewModal");
-    if (m.classList.contains("open")) closeOverview();
+    if (dr && dr.classList.contains("open")) closeDrawer();
+    else if (m.classList.contains("open")) closeOverview();
     else stepUp();
   }
   else if (e.key === "ArrowDown" || e.key === "Enter") { stepDown(); }

@@ -263,12 +263,12 @@ code {
   padding: clamp(16px, 1.5vw, 24px) clamp(18px, 1.6vw, 26px); box-shadow: var(--shadow-sm);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease;
 }
-/* Ensure single-row card grids fill vertical space gracefully on larger screens */
+/* Ensure single-row card grids align titles cleanly on top baseline */
 .s-body > .grid-2 > .card,
 .s-body > .grid-3 > .card,
 .s-body > .grid-4 > .card {
-  min-height: clamp(190px, 30vh, 300px);
-  display: flex; flex-direction: column; justify-content: center;
+  min-height: clamp(190px, 28vh, 280px);
+  display: flex; flex-direction: column; justify-content: flex-start;
 }
 .card::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
@@ -926,32 +926,84 @@ code {
         <div class="s-badge indigo">Slide con 1 / 3</div>
       </div>
       <div class="s-body">
-    <div class="grid-2" style="margin-bottom:14px;">
-      <div class="card top-indigo">
-        <div class="card-kicker"><span>ĐIỀU 1 – 2 • MỤC TIÊU &amp; PHẠM VI</span></div>
-        <div class="card-title">Chuẩn hóa khép kín 100% học phần</div>
-        <ul class="clean-list indigo-dots">
-          <li>Áp dụng cho <strong>toàn bộ sinh viên, giảng viên, CBCT, giám sát</strong> thuộc các ngành CNTT, QTKD, Ngoại ngữ &amp; Kỹ năng mềm.</li>
-          <li>Thống nhất quy chuẩn từ <strong>Ra đề → Coi thi → Chấm thi → Phúc khảo → Thi lại / Học lại</strong>.</li>
-          <li>Vận hành đồng bộ trên 3 cổng: <code>lms-student</code> (SV), <code>lms-admin</code> (QLĐT) và <code>khaothi-admin</code> (Khảo thí).</li>
-        </ul>
+    <div style="display:flex;flex-direction:column;gap:clamp(14px,2vh,22px);width:100%;">
+      <!-- Row 1: 2 Khối trực quan cân bằng (Phạm vi + 3 Cổng hệ thống) -->
+      <div class="grid-2">
+        <div class="card top-indigo" style="min-height:auto;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div class="card-kicker"><span>ĐIỀU 1 – 2 • MỤC TIÊU &amp; PHẠM VI</span><span class="chip indigo">100% Học phần</span></div>
+            <div class="card-title" style="font-size:clamp(17px,1.3vw,21px);">Chuẩn hóa khép kín toàn bộ chương trình PTIT</div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;">
+              <span class="chip indigo">CNTT</span>
+              <span class="chip cyan">QTKD</span>
+              <span class="chip green">Ngoại ngữ</span>
+              <span class="chip amber">Kỹ năng mềm</span>
+              <span class="chip">Toàn bộ SV · GV · CBCT · Giám sát</span>
+            </div>
+          </div>
+          <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:11px;padding:11px 13px;">
+            <div style="font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:0.05em;margin-bottom:6px;">VÒNG ĐỜI KHẢO THÍ THỐNG NHẤT</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:var(--indigo);">
+              <span>Ra đề</span><span style="color:var(--cyan-text);">→</span>
+              <span>Coi thi</span><span style="color:var(--cyan-text);">→</span>
+              <span>Chấm thi</span><span style="color:var(--cyan-text);">→</span>
+              <span>Phúc khảo</span><span style="color:var(--cyan-text);">→</span>
+              <span style="color:var(--red);">Thi lại / Học lại</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card top-red" style="min-height:auto;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div class="card-kicker"><span>ĐIỀU 3 • HỆ THỐNG &amp; PHÂN QUYỀN</span><span class="chip red">Single Source</span></div>
+            <div class="card-title" style="font-size:clamp(17px,1.3vw,21px);">Một nguồn dữ liệu duy nhất · Lưu vết 100% Log</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+            <div style="background:var(--indigo-soft);border:1px solid var(--indigo-border);border-radius:11px;padding:10px 11px;">
+              <div style="font-size:10.5px;font-weight:800;color:var(--indigo);">SINH VIÊN</div>
+              <div style="margin:4px 0;"><code>lms-student</code></div>
+              <div style="font-size:11.5px;color:var(--slate);">Nộp đơn phúc khảo, bảo lãnh, thi lại, học lại.</div>
+            </div>
+            <div style="background:var(--red-soft);border:1px solid var(--red-border);border-radius:11px;padding:10px 11px;">
+              <div style="font-size:10.5px;font-weight:800;color:var(--red);">QLĐT &amp; VH</div>
+              <div style="margin:4px 0;"><code>lms-admin</code></div>
+              <div style="font-size:11.5px;color:var(--slate);">Đầu mối duy nhất cập nhật &amp; <strong>Khóa sổ (Lock)</strong>.</div>
+            </div>
+            <div style="background:var(--cyan-soft);border:1px solid var(--cyan-border);border-radius:11px;padding:10px 11px;">
+              <div style="font-size:10.5px;font-weight:800;color:var(--cyan-text);">KHẢO THÍ</div>
+              <div style="margin:4px 0;"><code>khaothi-admin</code></div>
+              <div style="font-size:11.5px;color:var(--slate);">Ca thi, biên bản, báo cáo &amp; lưu Log hệ thống.</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card top-red">
-        <div class="card-kicker"><span>ĐIỀU 3 • ĐỐI TƯỢNG &amp; HỆ THỐNG</span></div>
-        <div class="card-title">Một nguồn dữ liệu duy nhất (Single Source)</div>
-        <ul class="clean-list red-dots">
-          <li><strong>Sinh viên</strong> nộp mọi đơn từ (phúc khảo, bảo lãnh, thi lại, học lại) tại <strong>lms-student.rikkei.edu.vn/login</strong>.</li>
-          <li><strong>Phòng QLĐT &amp; VH</strong> là đầu mối duy nhất quản trị, cập nhật điểm và <strong>khóa sổ (Lock)</strong>.</li>
-          <li>Mọi thao tác đề thi, biên bản, phúc khảo đều lưu vết <strong>Log hệ thống</strong>.</li>
-        </ul>
+
+      <!-- Row 2: 5 Nguyên tắc cốt lõi (Điều 4) — Cân đối chiều cao -->
+      <div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;color:var(--muted);text-transform:uppercase;margin-bottom:9px;">ĐIỀU 4 • 05 NGUYÊN TẮC CỐT LÕI TRONG CÔNG TÁC KHẢO THÍ</div>
+        <div class="grid-5" style="gap:clamp(10px,1.1vw,16px);">
+          <div class="card top-indigo" style="min-height:clamp(138px,19vh,190px);display:flex;flex-direction:column;justify-content:space-between;">
+            <span class="chip indigo" style="align-self:flex-start;">01</span>
+            <div><div class="card-title">Chính xác</div><div class="card-text">Khớp 100% CLO, barem &amp; công thức LMS.</div></div>
+          </div>
+          <div class="card top-cyan" style="min-height:clamp(138px,19vh,190px);display:flex;flex-direction:column;justify-content:space-between;">
+            <span class="chip cyan" style="align-self:flex-start;">02</span>
+            <div><div class="card-title">Công bằng</div><div class="card-text">Chấm chéo, không chấm lớp mình dạy khi quy định.</div></div>
+          </div>
+          <div class="card top-red" style="min-height:clamp(138px,19vh,190px);display:flex;flex-direction:column;justify-content:space-between;">
+            <span class="chip red" style="align-self:flex-start;">03</span>
+            <div><div class="card-title">Bảo mật</div><div class="card-text">Kho đề mật; cấm giao file gốc cho CBCT.</div></div>
+          </div>
+          <div class="card top-green" style="min-height:clamp(138px,19vh,190px);display:flex;flex-direction:column;justify-content:space-between;">
+            <span class="chip green" style="align-self:flex-start;">04</span>
+            <div><div class="card-title">Minh bạch</div><div class="card-text">Công khai mốc T0, phúc khảo &amp; biểu phí.</div></div>
+          </div>
+          <div class="card top-amber" style="min-height:clamp(138px,19vh,190px);display:flex;flex-direction:column;justify-content:space-between;">
+            <span class="chip amber" style="align-self:flex-start;">05</span>
+            <div><div class="card-title">Kịp thời</div><div class="card-text">Khóa chặt SLA từng khâu (02h · 01–05 LV).</div></div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="grid-5">
-      <div class="card top-indigo"><div class="big-num" style="font-size:22px;">01</div><div class="card-title" style="margin-top:4px;">Chính xác</div><div class="card-text">Khớp 100% CLO, barem &amp; công thức LMS.</div></div>
-      <div class="card top-cyan"><div class="big-num cyan" style="font-size:22px;">02</div><div class="card-title" style="margin-top:4px;">Công bằng</div><div class="card-text">Chấm chéo, không chấm lớp mình dạy khi quy định.</div></div>
-      <div class="card top-red"><div class="big-num red" style="font-size:22px;">03</div><div class="card-title" style="margin-top:4px;">Bảo mật</div><div class="card-text">Kho đề mật; cấm giao file gốc cho CBCT.</div></div>
-      <div class="card top-green"><div class="big-num green" style="font-size:22px;">04</div><div class="card-title" style="margin-top:4px;">Minh bạch</div><div class="card-text">Công khai mốc T0, phúc khảo &amp; biểu phí.</div></div>
-      <div class="card top-amber"><div class="big-num amber" style="font-size:22px;">05</div><div class="card-title" style="margin-top:4px;">Kịp thời</div><div class="card-text">Khóa chặt SLA từng khâu (02h · 01–05 LV).</div></div>
     </div>
     </div>
       <div class="s-foot">

@@ -585,10 +585,15 @@ html, body {
   letter-spacing: 0.03em; z-index: 2;
 }
 @media (min-width: 1550px) {
-  .radial-canvas { transform: scale(1.18); transform-origin: center center; }
-  .s-title { font-size: 28px; }
-  .s-sub { font-size: 14px; }
+  .s-title { font-size: 29px; }
+  .s-sub { font-size: 14.5px; }
 }
+.sat-card.sat-wide { width: 340px; padding: 15px 18px; }
+.sat-card.sat-wide .sat-t { font-size: 15.2px; }
+.sat-card.sat-wide .sat-d { font-size: 12.6px; margin-top: 4px; line-height: 1.44; }
+.sat-card.sat-bottom { width: 380px; padding: 15px 20px; }
+.sat-card.sat-bottom .sat-t { font-size: 15.2px; }
+.sat-card.sat-bottom .sat-d { font-size: 12.6px; margin-top: 4px; line-height: 1.44; }
 
 @media print {
   html, body { overflow: visible; height: auto; background: #FFFFFF; }
@@ -728,20 +733,20 @@ html, body {
       <div class="radial-canvas" data-radial-hub="T1">
         
     <svg class="radial-svg" viewBox="0 0 1060 440" preserveAspectRatio="xMidYMid meet">
-      <circle cx="530" cy="168" r="114" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
-      <circle cx="530" cy="168" r="146" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
-      <line x1="530" y1="168" x2="181" y2="72" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="168" x2="878" y2="72" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="168" x2="529" y2="368" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
-      <circle class="orbit-glow" data-hub="T1" data-cy="168" data-r="114" cx="644" cy="168" r="7" fill="#E9A417"
+      <circle cx="530" cy="166" r="110" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
+      <circle cx="530" cy="166" r="142" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
+      <line x1="530" y1="166" x2="188" y2="78" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="166" x2="872" y2="78" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="166" x2="530" y2="358" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
+      <circle class="orbit-glow" data-hub="T1" data-cy="166" data-r="110" cx="640" cy="166" r="7" fill="#E9A417"
               style="filter: drop-shadow(0 0 8px rgba(233,164,23,0.9));" />
     </svg>
-        <div class="radial-core " style="top:168px;">
+        <div class="radial-core " style="top:166px;">
           <div class="rc-tag">PHẦN I</div>
           <div class="rc-title">Khung Quản Trị</div>
           <div class="rc-sub">Điều 1 – Điều 8</div>
         </div>
         
-        <div class="sat-card c-indigo card-3d" data-orbit-idx="0"
-             style="left:34px; top:26px;"
+        <div class="sat-card c-indigo sat-wide card-3d" data-orbit-idx="0"
+             style="left:18px; top:24px;"
              onclick="goTo('T1_1', 'zoom-in')">
           <div class="sat-top">
             <span class="sat-code">1.1 • ĐIỀU 1–4</span>
@@ -750,8 +755,8 @@ html, body {
           <div class="sat-t">Phạm vi & 5 Nguyên tắc cốt lõi</div>
           <div class="sat-d">Chính xác · Công bằng · Bảo mật · Minh bạch · Kịp thời trên toàn hệ thống PTIT.</div>
         </div>
-        <div class="sat-card c-red card-3d" data-orbit-idx="1"
-             style="left:731px; top:26px;"
+        <div class="sat-card c-red sat-wide card-3d" data-orbit-idx="1"
+             style="left:702px; top:24px;"
              onclick="goTo('T1_2', 'zoom-in')">
           <div class="sat-top">
             <span class="sat-code">1.2 • ĐIỀU 5–6</span>
@@ -760,8 +765,8 @@ html, body {
           <div class="sat-t">Cơ cấu 2 Đơn vị mới & 4 Bộ môn</div>
           <div class="sat-d">Tách bạch Phòng QLĐT & VH và Trung tâm EdTech; chốt đầu mối từng phòng ban.</div>
         </div>
-        <div class="sat-card c-cyan card-3d" data-orbit-idx="2"
-             style="left:382px; top:322px;"
+        <div class="sat-card c-cyan sat-bottom card-3d" data-orbit-idx="2"
+             style="left:340px; top:304px;"
              onclick="goTo('T1_3', 'zoom-in')">
           <div class="sat-top">
             <span class="sat-code">1.3 • ĐIỀU 7–8</span>
@@ -975,7 +980,7 @@ html, body {
     <svg class="radial-svg" viewBox="0 0 1060 440" preserveAspectRatio="xMidYMid meet">
       <circle cx="530" cy="220" r="142" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
       <circle cx="530" cy="220" r="188" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
-      <line x1="530" y1="220" x2="165" y2="60" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="165" y2="214" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="165" y2="368" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="893" y2="60" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="893" y2="214" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="893" y2="368" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
+      <line x1="530" y1="220" x2="166" y2="68" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="166" y2="222" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="166" y2="376" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="68" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="222" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="376" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
       <circle class="orbit-glow" data-hub="T2" data-cy="220" data-r="142" cx="672" cy="220" r="7" fill="#E9A417"
               style="filter: drop-shadow(0 0 8px rgba(233,164,23,0.9));" />
     </svg>
@@ -985,7 +990,7 @@ html, body {
           <div class="rc-sub">6 Slide con 3D</div>
         </div>
         
-        <div class="sat-card c-indigo card-3d" data-orbit-idx="0"
+        <div class="sat-card c-indigo  card-3d" data-orbit-idx="0"
              style="left:18px; top:14px;"
              onclick="goTo('T2_1', 'zoom-in')">
           <div class="sat-top">
@@ -995,7 +1000,7 @@ html, body {
           <div class="sat-t">Cơ cấu điểm CNTT & QTKD</div>
           <div class="sat-d">20% Quá trình · 20% Giữa môn Hackathon · 60% Cuối kỳ.</div>
         </div>
-        <div class="sat-card c-green card-3d" data-orbit-idx="1"
+        <div class="sat-card c-green  card-3d" data-orbit-idx="1"
              style="left:18px; top:168px;"
              onclick="goTo('T2_2', 'zoom-in')">
           <div class="sat-top">
@@ -1005,7 +1010,7 @@ html, body {
           <div class="sat-t">Công thức R-point & 4 ĐK dự thi</div>
           <div class="sat-d">Khớp 100% LMS: R-point ≥80, CC ≥80%, BTVN ≥80%, E-learning ≤3.</div>
         </div>
-        <div class="sat-card c-amber card-3d" data-orbit-idx="2"
+        <div class="sat-card c-amber  card-3d" data-orbit-idx="2"
              style="left:18px; top:322px;"
              onclick="goTo('T2_3', 'zoom-in')">
           <div class="sat-top">
@@ -1015,7 +1020,7 @@ html, body {
           <div class="sat-t">Cơ chế Bảo lãnh thi</div>
           <div class="sat-d">Nộp đơn trên lms-student, xét duyệt có điều kiện & cam kết.</div>
         </div>
-        <div class="sat-card c-cyan card-3d" data-orbit-idx="3"
+        <div class="sat-card c-cyan  card-3d" data-orbit-idx="3"
              style="left:746px; top:14px;"
              onclick="goTo('T2_4', 'zoom-in')">
           <div class="sat-top">
@@ -1025,7 +1030,7 @@ html, body {
           <div class="sat-t">Timeline Ra đề 4 mốc chuẩn</div>
           <div class="sat-d">≥15 LV → ≥07 LV → ≥03 LV → −01h trước giờ thi.</div>
         </div>
-        <div class="sat-card c-red card-3d" data-orbit-idx="4"
+        <div class="sat-card c-red  card-3d" data-orbit-idx="4"
              style="left:746px; top:168px;"
              onclick="goTo('T2_5', 'zoom-in')">
           <div class="sat-top">
@@ -1035,7 +1040,7 @@ html, body {
           <div class="sat-t">Bảo mật kho đề & Xử lý lộ đề</div>
           <div class="sat-d">Cấm tải lên QLĐT, cấm giao file gốc CBCT; báo khẩn 3 đầu mối.</div>
         </div>
-        <div class="sat-card c-indigo card-3d" data-orbit-idx="5"
+        <div class="sat-card c-indigo  card-3d" data-orbit-idx="5"
              style="left:746px; top:322px;"
              onclick="goTo('T2_6', 'zoom-in')">
           <div class="sat-top">
@@ -1655,20 +1660,20 @@ html, body {
       <div class="radial-canvas" data-radial-hub="T4">
         
     <svg class="radial-svg" viewBox="0 0 1060 440" preserveAspectRatio="xMidYMid meet">
-      <circle cx="530" cy="168" r="114" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
-      <circle cx="530" cy="168" r="146" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
-      <line x1="530" y1="168" x2="181" y2="72" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="168" x2="878" y2="72" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="168" x2="529" y2="368" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
-      <circle class="orbit-glow" data-hub="T4" data-cy="168" data-r="114" cx="644" cy="168" r="7" fill="#E9A417"
+      <circle cx="530" cy="166" r="110" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
+      <circle cx="530" cy="166" r="142" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
+      <line x1="530" y1="166" x2="188" y2="78" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="166" x2="872" y2="78" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="166" x2="530" y2="358" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
+      <circle class="orbit-glow" data-hub="T4" data-cy="166" data-r="110" cx="640" cy="166" r="7" fill="#E9A417"
               style="filter: drop-shadow(0 0 8px rgba(233,164,23,0.9));" />
     </svg>
-        <div class="radial-core " style="top:168px;">
+        <div class="radial-core " style="top:166px;">
           <div class="rc-tag">PHỤ LỤC 7–8</div>
           <div class="rc-title">Khối Đặc Thù</div>
           <div class="rc-sub">Ngoại ngữ & KNM</div>
         </div>
         
-        <div class="sat-card c-red card-3d" data-orbit-idx="0"
-             style="left:34px; top:26px;"
+        <div class="sat-card c-red sat-wide card-3d" data-orbit-idx="0"
+             style="left:18px; top:24px;"
              onclick="goTo('T4_1', 'zoom-in')">
           <div class="sat-top">
             <span class="sat-code">PL7.1 • TIẾNG NHẬT</span>
@@ -1677,8 +1682,8 @@ html, body {
           <div class="sat-t">Khảo thí Tiếng Nhật (Riki)</div>
           <div class="sat-d">Chuyên cần > 90% · Điểm đạt ≥ 70/100 · Phối hợp đối tác Riki.</div>
         </div>
-        <div class="sat-card c-cyan card-3d" data-orbit-idx="1"
-             style="left:731px; top:26px;"
+        <div class="sat-card c-cyan sat-wide card-3d" data-orbit-idx="1"
+             style="left:702px; top:24px;"
              onclick="goTo('T4_2', 'zoom-in')">
           <div class="sat-top">
             <span class="sat-code">PL7.2 • TIẾNG ANH</span>
@@ -1687,8 +1692,8 @@ html, body {
           <div class="sat-t">Khảo thí Tiếng Anh (Jaxtina)</div>
           <div class="sat-d">Chuyên cần ≥ 80% · Hoàn thành 100% bài kiểm tra định kỳ.</div>
         </div>
-        <div class="sat-card c-green card-3d" data-orbit-idx="2"
-             style="left:382px; top:322px;"
+        <div class="sat-card c-green sat-bottom card-3d" data-orbit-idx="2"
+             style="left:340px; top:304px;"
              onclick="goTo('T4_3', 'zoom-in')">
           <div class="sat-top">
             <span class="sat-code">PL8.1 • KỸ NĂNG MỀM</span>
@@ -1838,7 +1843,7 @@ html, body {
     <svg class="radial-svg" viewBox="0 0 1060 440" preserveAspectRatio="xMidYMid meet">
       <circle cx="530" cy="220" r="142" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
       <circle cx="530" cy="220" r="188" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
-      <line x1="530" y1="220" x2="169" y2="74" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="169" y2="338" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="889" y2="60" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="889" y2="214" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="889" y2="368" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
+      <line x1="530" y1="220" x2="170" y2="82" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="170" y2="346" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="890" y2="68" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="890" y2="222" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="890" y2="376" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
       <circle class="orbit-glow" data-hub="T5" data-cy="220" data-r="142" cx="672" cy="220" r="7" fill="#E9A417"
               style="filter: drop-shadow(0 0 8px rgba(233,164,23,0.9));" />
     </svg>
@@ -1848,7 +1853,7 @@ html, body {
           <div class="rc-sub">5 Slide con 3D</div>
         </div>
         
-        <div class="sat-card c-red card-3d" data-orbit-idx="0"
+        <div class="sat-card c-red  card-3d" data-orbit-idx="0"
              style="left:22px; top:28px;"
              onclick="goTo('T5_1', 'zoom-in')">
           <div class="sat-top">
@@ -1858,7 +1863,7 @@ html, body {
           <div class="sat-t">Khung 4 Mức kỷ luật Sinh viên</div>
           <div class="sat-d">−25% · −50% · Đình chỉ (0đ + Học lại) · Buộc thôi học.</div>
         </div>
-        <div class="sat-card c-amber card-3d" data-orbit-idx="1"
+        <div class="sat-card c-amber  card-3d" data-orbit-idx="1"
              style="left:22px; top:292px;"
              onclick="goTo('T5_2', 'zoom-in')">
           <div class="sat-top">
@@ -1868,7 +1873,7 @@ html, body {
           <div class="sat-t">Quy trình 4 Bước xử lý vi phạm</div>
           <div class="sat-d">Lập biên bản ký tên → Scan → Biên bản Online → QLĐT khóa sổ.</div>
         </div>
-        <div class="sat-card c-indigo card-3d" data-orbit-idx="2"
+        <div class="sat-card c-indigo  card-3d" data-orbit-idx="2"
              style="left:742px; top:14px;"
              onclick="goTo('T5_3', 'zoom-in')">
           <div class="sat-top">
@@ -1878,7 +1883,7 @@ html, body {
           <div class="sat-t">Khen thưởng & Chế tài Cán bộ</div>
           <div class="sat-d">Phạt Quỹ chung Đào tạo 100k/200k/300k; đình chỉ vĩnh viễn nếu lộ đề.</div>
         </div>
-        <div class="sat-card c-cyan card-3d" data-orbit-idx="3"
+        <div class="sat-card c-cyan  card-3d" data-orbit-idx="3"
              style="left:742px; top:168px;"
              onclick="goTo('T5_4', 'zoom-in')">
           <div class="sat-top">
@@ -1888,7 +1893,7 @@ html, body {
           <div class="sat-t">Họp đánh giá định kỳ & Họp khẩn</div>
           <div class="sat-d">01 lần/tháng (Tuần thứ 2, 30 phút); họp khẩn khi lộ đề/sự cố.</div>
         </div>
-        <div class="sat-card c-green card-3d" data-orbit-idx="4"
+        <div class="sat-card c-green  card-3d" data-orbit-idx="4"
              style="left:742px; top:322px;"
              onclick="goTo('T5_5', 'zoom-in')">
           <div class="sat-top">
@@ -2134,7 +2139,7 @@ html, body {
     <svg class="radial-svg" viewBox="0 0 1060 440" preserveAspectRatio="xMidYMid meet">
       <circle cx="530" cy="220" r="142" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
       <circle cx="530" cy="220" r="188" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
-      <line x1="530" y1="220" x2="165" y2="60" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="165" y2="214" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="165" y2="368" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="893" y2="60" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="893" y2="214" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="893" y2="368" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
+      <line x1="530" y1="220" x2="166" y2="68" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="166" y2="222" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="166" y2="376" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="68" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="222" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="220" x2="894" y2="376" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
       <circle class="orbit-glow" data-hub="T6" data-cy="220" data-r="142" cx="672" cy="220" r="7" fill="#E9A417"
               style="filter: drop-shadow(0 0 8px rgba(233,164,23,0.9));" />
     </svg>
@@ -2144,7 +2149,7 @@ html, body {
           <div class="rc-sub">Chương I – IV</div>
         </div>
         
-        <div class="sat-card c-indigo card-3d" data-orbit-idx="0"
+        <div class="sat-card c-indigo  card-3d" data-orbit-idx="0"
              style="left:18px; top:14px;"
              onclick="goTo('T6_1', 'zoom-in')">
           <div class="sat-top">
@@ -2154,7 +2159,7 @@ html, body {
           <div class="sat-t">Quy định chung & 3 Luồng rẽ</div>
           <div class="sat-d">Phân luồng tự động từ T0: Thi bổ sung · Thi lại · Học lại.</div>
         </div>
-        <div class="sat-card c-cyan card-3d" data-orbit-idx="1"
+        <div class="sat-card c-cyan  card-3d" data-orbit-idx="1"
              style="left:18px; top:168px;"
              onclick="goTo('T6_2', 'zoom-in')">
           <div class="sat-top">
@@ -2164,7 +2169,7 @@ html, body {
           <div class="sat-t">Kiểm tra / Thi bổ sung (0đ)</div>
           <div class="sat-d">Lý do bất khả kháng có minh chứng · Miễn lệ phí · Thi ghép.</div>
         </div>
-        <div class="sat-card c-green card-3d" data-orbit-idx="2"
+        <div class="sat-card c-green  card-3d" data-orbit-idx="2"
              style="left:18px; top:322px;"
              onclick="goTo('T6_3', 'zoom-in')">
           <div class="sat-top">
@@ -2174,7 +2179,7 @@ html, body {
           <div class="sat-t">Timeline Thi lại ngay sau KQ</div>
           <div class="sat-d">5 mốc: T0 → 17h00 T0+02 → T0+03 → T7/CN liền kề → T1.</div>
         </div>
-        <div class="sat-card c-amber card-3d" data-orbit-idx="3"
+        <div class="sat-card c-amber  card-3d" data-orbit-idx="3"
              style="left:746px; top:14px;"
              onclick="goTo('T6_4', 'zoom-in')">
           <div class="sat-top">
@@ -2184,7 +2189,7 @@ html, body {
           <div class="sat-t">Trần điểm C & Hoàn 100% phí</div>
           <div class="sat-d">Thi lại trần 69/100; phúc khảo đạt hoàn 100% phí 300.000đ.</div>
         </div>
-        <div class="sat-card c-red card-3d" data-orbit-idx="4"
+        <div class="sat-card c-red  card-3d" data-orbit-idx="4"
              style="left:746px; top:168px;"
              onclick="goTo('T6_5', 'zoom-in')">
           <div class="sat-top">
@@ -2194,7 +2199,7 @@ html, body {
           <div class="sat-t">Chu trình Học lại hằng tháng</div>
           <div class="sat-d">Trong tháng → Ngày 25 chốt DS → 26–cuối tháng → Thứ Hai tháng sau.</div>
         </div>
-        <div class="sat-card c-indigo card-3d" data-orbit-idx="5"
+        <div class="sat-card c-indigo  card-3d" data-orbit-idx="5"
              style="left:746px; top:322px;"
              onclick="goTo('T6_6', 'zoom-in')">
           <div class="sat-top">
@@ -2959,11 +2964,26 @@ document.addEventListener("keydown", e => {
   else if (e.key === "Home") { goTo("T0", "prev"); }
 });
 
+// Responsive auto-scale for all Radial Hub canvases to fill screen cleanly
+function resizeRadials() {
+  document.querySelectorAll(".radial-wrap").forEach(wrap => {
+    const canvas = wrap.querySelector(".radial-canvas");
+    if (!canvas) return;
+    const w = wrap.clientWidth || window.innerWidth - 68;
+    const h = wrap.clientHeight || window.innerHeight - 210;
+    const scale = Math.min(1.48, Math.max(0.75, Math.min((w - 16) / 1060, (h - 10) / 440)));
+    canvas.style.transform = `scale(${scale.toFixed(3)})`;
+    canvas.style.transformOrigin = "center center";
+  });
+}
+window.addEventListener("resize", resizeRadials);
+
 // Init
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("img[data-logo='1']").forEach(img => { img.src = RIKKEI_LOGO; });
   updateTaskbar();
   init3DTilt();
+  resizeRadials();
   requestAnimationFrame(animateOrbits);
 });
 </script>

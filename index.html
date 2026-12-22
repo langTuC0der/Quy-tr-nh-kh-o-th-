@@ -659,6 +659,35 @@ code {
 .sat-card.sat-bottom .sat-t { font-size: 15.2px; }
 .sat-card.sat-bottom .sat-d { font-size: 12.6px; margin-top: 4px; line-height: 1.44; }
 
+/* T1 — 3 Visual Pillar Cards (Pictorial Preview -> Click to Zoom 3D) */
+.pillar-grid-3 {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px);
+  width: 100%; align-items: stretch;
+}
+.vp-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 18px;
+  padding: clamp(16px, 1.8vw, 26px); box-shadow: var(--shadow-sm);
+  min-height: clamp(360px, 55vh, 520px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.22s ease;
+}
+.vp-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--indigo); }
+.vp-card.vp-red::before  { background: var(--red); }
+.vp-card.vp-cyan::before { background: var(--cyan); }
+.vp-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--cyan); }
+.vp-card:hover .zoom-pill { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+
+.vp-stage {
+  flex: 1; min-height: 190px; border-radius: 14px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+  border: 1px solid #E2E8F0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 16px 14px; gap: 10px;
+}
+.vp-title { font-size: clamp(17px, 1.35vw, 21px); font-weight: 900; color: var(--indigo); line-height: 1.25; }
+.vp-sub { font-size: clamp(12.5px, 0.92vw, 14px); color: var(--muted); margin-top: 4px; font-weight: 500; }
+
 @media print {
   html, body { overflow: visible; height: auto; background: #FFFFFF; }
   .taskbar, .progress-bar, .overview-modal, .gbg { display: none !important; }
@@ -794,62 +823,97 @@ code {
         <div>
           <div class="s-eyebrow indigo"><span class="dot"></span>TRẠM CHÍNH 1 / 7 • PHẦN I</div>
           <h1 class="s-title">Khung Quản trị & Cơ cấu Tổ chức Khảo thí</h1>
-          <div class="s-sub">Bấm vào từng khối vệ tinh để Zoom 3D vào nội dung chi tiết Điều 1 đến Điều 8</div>
+          <div class="s-sub">Nhìn trực quan 3 trụ cột Điều 1–8 — Bấm vào bất kỳ trụ cột nào để Zoom 3D vào trang chi tiết</div>
         </div>
         <div class="s-badge indigo">3 Slide con bên trong</div>
       </div>
       <div class="s-body">
-    <div class="radial-wrap">
-      <div class="radial-canvas" data-radial-hub="T1">
-        
-    <svg class="radial-svg" viewBox="0 0 1060 440" preserveAspectRatio="xMidYMid meet">
-      <circle cx="530" cy="166" r="110" fill="none" stroke="rgba(0,153,204,0.20)" stroke-width="1.5" stroke-dasharray="6 6" />
-      <circle cx="530" cy="166" r="142" fill="none" stroke="rgba(188,20,37,0.11)" stroke-width="1.2" />
-      <line x1="530" y1="166" x2="188" y2="78" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="166" x2="872" y2="78" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" /><line x1="530" y1="166" x2="530" y2="358" stroke="rgba(34,18,88,0.18)" stroke-width="1.8" stroke-dasharray="5 5" />
-      <circle class="orbit-glow" data-hub="T1" data-cy="166" data-r="110" cx="640" cy="166" r="7" fill="#E9A417"
-              style="filter: drop-shadow(0 0 8px rgba(233,164,23,0.9));" />
-    </svg>
-        <div class="radial-core " style="top:166px;">
-          <div class="rc-tag">PHẦN I</div>
-          <div class="rc-title">Khung Quản Trị</div>
-          <div class="rc-sub">Điều 1 – Điều 8</div>
+<div class="pillar-grid-3">
+  <!-- PILLAR 1: 5 Nguyên tắc & 1 Hệ thống -->
+  <div class="vp-card card-3d" onclick="goTo('T1_1', 'zoom-in')">
+    <div class="card-kicker"><span>1.1 • ĐIỀU 1–4 • NỀN TẢNG</span><span class="zoom-pill">Zoom 3D ↘</span></div>
+    <div class="vp-stage" style="background:linear-gradient(180deg,#F5F3FF 0%,#F8FAFC 100%);border-color:var(--indigo-border);">
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:290px;">
+        <span class="chip indigo">01 Chính xác</span>
+        <span class="chip cyan">02 Công bằng</span>
+        <span class="chip red">03 Bảo mật</span>
+        <span class="chip green">04 Minh bạch</span>
+        <span class="chip amber">05 Kịp thời</span>
+      </div>
+      <svg width="24" height="22" viewBox="0 0 24 22"><line x1="12" y1="0" x2="12" y2="15" stroke="#221258" stroke-width="2" stroke-dasharray="3 3"/><polygon points="7,13 17,13 12,21" fill="#221258"/></svg>
+      <div style="background:#221258;color:#FFFFFF;border-radius:11px;padding:9px 16px;text-align:center;box-shadow:0 8px 20px rgba(34,18,88,0.2);">
+        <div style="font-size:10px;font-weight:700;opacity:0.8;letter-spacing:0.06em;">1 NGUỒN DỮ LIỆU DUY NHẤT</div>
+        <div style="font-size:13px;font-weight:900;margin-top:2px;">LMS SV · QLĐT · Khảo thí</div>
+      </div>
+    </div>
+    <div>
+      <div class="vp-title">Phạm vi &amp; 5 Nguyên tắc cốt lõi</div>
+      <div class="vp-sub">Chuẩn hóa khép kín 100% học phần chương trình PTIT.</div>
+    </div>
+  </div>
+
+  <!-- PILLAR 2: Cơ cấu 2 Đơn vị mới & 4 Bộ môn -->
+  <div class="vp-card vp-red card-3d" onclick="goTo('T1_2', 'zoom-in')">
+    <div class="card-kicker"><span>1.2 • ĐIỀU 5–6 • BỘ MÁY TỔ CHỨC</span><span class="zoom-pill">Zoom 3D ↘</span></div>
+    <div class="vp-stage" style="background:linear-gradient(180deg,#FEF2F3 0%,#F8FAFC 100%);border-color:var(--red-border);">
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;">
+        <div style="background:#FFFFFF;border:1.5px solid var(--indigo);border-radius:10px;padding:9px 8px;text-align:center;box-shadow:var(--shadow-sm);">
+          <div style="font-size:10px;font-weight:800;color:var(--indigo);">VẬN HÀNH</div>
+          <div style="font-size:12.5px;font-weight:900;color:var(--indigo);margin-top:2px;">QLĐT &amp; VH</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px;">Khóa sổ điểm</div>
         </div>
-        
-        <div class="sat-card c-indigo sat-wide card-3d" data-orbit-idx="0"
-             style="left:18px; top:24px;"
-             onclick="goTo('T1_1', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">1.1 • ĐIỀU 1–4</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Phạm vi & 5 Nguyên tắc cốt lõi</div>
-          <div class="sat-d">Chính xác · Công bằng · Bảo mật · Minh bạch · Kịp thời trên toàn hệ thống PTIT.</div>
-        </div>
-        <div class="sat-card c-red sat-wide card-3d" data-orbit-idx="1"
-             style="left:702px; top:24px;"
-             onclick="goTo('T1_2', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">1.2 • ĐIỀU 5–6</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Cơ cấu 2 Đơn vị mới & 4 Bộ môn</div>
-          <div class="sat-d">Tách bạch Phòng QLĐT & VH và Trung tâm EdTech; chốt đầu mối từng phòng ban.</div>
-        </div>
-        <div class="sat-card c-cyan sat-bottom card-3d" data-orbit-idx="2"
-             style="left:340px; top:304px;"
-             onclick="goTo('T1_3', 'zoom-in')">
-          <div class="sat-top">
-            <span class="sat-code">1.3 • ĐIỀU 7–8</span>
-            <span class="zoom-pill">Zoom 3D ↘</span>
-          </div>
-          <div class="sat-t">Coi thi 2 tầng & SLA Báo cáo ≤02h</div>
-          <div class="sat-d">Phân công CBCT – Cán bộ Giám sát, báo cáo ca thi & giám sát trên Hệ thống Khảo thí.</div>
+        <div style="font-size:16px;font-weight:900;color:var(--red);">⇄</div>
+        <div style="background:#FFFFFF;border:1.5px solid var(--cyan);border-radius:10px;padding:9px 8px;text-align:center;box-shadow:var(--shadow-sm);">
+          <div style="font-size:10px;font-weight:800;color:var(--cyan-text);">CÔNG NGHỆ</div>
+          <div style="font-size:12.5px;font-weight:900;color:var(--indigo);margin-top:2px;">EdTech</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px;">Kho đề mật</div>
         </div>
       </div>
-    </div></div>
+      <svg width="24" height="18" viewBox="0 0 24 18"><line x1="12" y1="0" x2="12" y2="14" stroke="#BC1425" stroke-width="2" stroke-dasharray="3 3"/></svg>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;">
+        <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-size:11px;font-weight:800;color:var(--indigo);">CNTT</div>
+        <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-size:11px;font-weight:800;color:var(--indigo);">QTKD</div>
+        <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-size:11px;font-weight:800;color:var(--indigo);">N.Ngữ</div>
+        <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-size:11px;font-weight:800;color:var(--indigo);">KNM</div>
+      </div>
+    </div>
+    <div>
+      <div class="vp-title">Cơ cấu 2 Đơn vị mới &amp; 4 Bộ môn</div>
+      <div class="vp-sub">Tách bạch quyền Ra đề và Khóa sổ; chốt rõ từng đầu mối.</div>
+    </div>
+  </div>
+
+  <!-- PILLAR 3: Sơ đồ Cây Coi thi 2 tầng & SLA <= 02h -->
+  <div class="vp-card vp-cyan card-3d" onclick="goTo('T1_3', 'zoom-in')">
+    <div class="card-kicker"><span>1.3 • ĐIỀU 7–8 • VẬN HÀNH CA THI</span><span class="zoom-pill">Zoom 3D ↘</span></div>
+    <div class="vp-stage" style="background:linear-gradient(180deg,#EDF8FC 0%,#F8FAFC 100%);border-color:var(--cyan-border);">
+      <div style="background:#221258;color:#FFFFFF;border-radius:8px;padding:5px 14px;font-size:11.5px;font-weight:800;">Phòng QLĐT &amp; VH</div>
+      <svg width="20" height="16" viewBox="0 0 20 16"><line x1="10" y1="0" x2="10" y2="11" stroke="#221258" stroke-width="1.8"/><polygon points="6,10 14,10 10,16" fill="#221258"/></svg>
+      <div style="background:#FFFFFF;border:1.5px solid var(--cyan);color:var(--indigo);border-radius:8px;padding:6px 14px;font-size:11.5px;font-weight:800;box-shadow:var(--shadow-sm);">01 Cán bộ Giám sát / ca</div>
+      <svg width="180" height="18" viewBox="0 0 180 18">
+        <line x1="90" y1="0" x2="90" y2="8" stroke="#0099CC" stroke-width="1.8"/>
+        <line x1="25" y1="8" x2="155" y2="8" stroke="#0099CC" stroke-width="1.8"/>
+        <line x1="25" y1="8" x2="25" y2="17" stroke="#0099CC" stroke-width="1.8"/>
+        <line x1="90" y1="8" x2="90" y2="17" stroke="#0099CC" stroke-width="1.8"/>
+        <line x1="155" y1="8" x2="155" y2="17" stroke="#0099CC" stroke-width="1.8"/>
+      </svg>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;">
+        <div style="background:#FFFFFF;border:1px solid var(--red-border);border-radius:7px;padding:5px 4px;text-align:center;font-size:10.5px;font-weight:800;color:var(--red);">01 CBCT</div>
+        <div style="background:#FFFFFF;border:1px solid var(--red-border);border-radius:7px;padding:5px 4px;text-align:center;font-size:10.5px;font-weight:800;color:var(--red);">01 CBCT</div>
+        <div style="background:#FFFFFF;border:1px solid var(--red-border);border-radius:7px;padding:5px 4px;text-align:center;font-size:10.5px;font-weight:800;color:var(--red);">01 CBCT</div>
+      </div>
+      <span class="chip green" style="margin-top:2px;">SLA Báo cáo điện tử ≤ 02 GIỜ</span>
+    </div>
+    <div>
+      <div class="vp-title">Coi thi 2 tầng &amp; SLA Báo cáo ≤ 02h</div>
+      <div class="vp-sub">Phân cấp cây rạch ròi; bắt buộc báo cáo điện tử sau ca.</div>
+    </div>
+  </div>
+</div>
+</div>
       <div class="s-foot">
         <div><span class='arrow-tag'>Từ tách bạch chức năng →</span> Loại bỏ chồng chéo giữa Ra đề (EdTech) và Tổ chức – Khóa sổ điểm (QLĐT & VH).</div>
-        <div class="hint">Click khối bất kỳ hoặc bấm <span class='kbd'>↓</span> để Zoom 3D</div>
+        <div class="hint">Click trụ cột bất kỳ hoặc bấm <span class='kbd'>↓</span> để Zoom 3D</div>
       </div>
     </section>
     <section class="slide" id="slide-T1_1" data-id="T1_1">

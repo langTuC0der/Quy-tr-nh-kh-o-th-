@@ -16,17 +16,20 @@
   --indigo-soft: #F3F1FA;
   --indigo-border: #D4CCF0;
   --cyan: #0099CC;
+  --cyan-text: #006B94;
   --cyan-soft: #EDF8FC;
   --cyan-border: #B8E5F5;
   --green: #1F8A5B;
+  --green-text: #166D47;
   --green-soft: #ECF9F2;
   --green-border: #B7E4CE;
   --amber: #C4760E;
+  --amber-text: #9A5B0A;
   --gold: #E9A417;
   --amber-soft: #FFF8EB;
   --amber-border: #F5D9A6;
-  --slate: #475569;
-  --muted: #64748B;
+  --slate: #334155;
+  --muted: #475569;
   --ink: #0F172A;
   --bg: #F8FAFC;
   --card: #FFFFFF;
@@ -34,7 +37,7 @@
   --shadow-sm: 0 2px 8px rgba(34, 18, 88, 0.05);
   --shadow-md: 0 10px 28px rgba(34, 18, 88, 0.08);
   --shadow-lg: 0 18px 42px rgba(34, 18, 88, 0.13);
-  --taskbar-h: 54px;
+  --taskbar-h: 58px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -106,9 +109,9 @@ html, body {
 }
 .nav-btn {
   display: inline-flex; align-items: center; gap: 5px;
-  height: 32px; padding: 0 11px; border-radius: 8px;
+  height: 36px; padding: 0 13px; border-radius: 9px;
   border: 1px solid var(--line); background: #FFFFFF; color: var(--indigo);
-  font-size: 12px; font-weight: 600; cursor: pointer;
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
   transition: all 0.18s ease; font-family: inherit;
 }
 .nav-btn:hover:not(:disabled) {
@@ -191,29 +194,29 @@ html, body {
   width: 7px; height: 7px; border-radius: 50%; background: var(--red);
   box-shadow: 0 0 0 3px rgba(188, 20, 37, 0.16);
 }
-.s-eyebrow.cyan { color: var(--cyan); }
+.s-eyebrow.cyan { color: var(--cyan-text); }
 .s-eyebrow.cyan .dot { background: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 153, 204, 0.18); }
 .s-eyebrow.indigo { color: var(--indigo); }
 .s-eyebrow.indigo .dot { background: var(--indigo); box-shadow: 0 0 0 3px rgba(34, 18, 88, 0.15); }
-.s-eyebrow.green { color: var(--green); }
+.s-eyebrow.green { color: var(--green-text); }
 .s-eyebrow.green .dot { background: var(--green); box-shadow: 0 0 0 3px rgba(31, 138, 91, 0.16); }
 
 .s-title {
-  font-size: 25px; font-weight: 800; color: var(--indigo); letter-spacing: -0.02em; line-height: 1.18;
+  font-size: clamp(23px, 1.9vw, 31px); font-weight: 800; color: var(--indigo); letter-spacing: -0.02em; line-height: 1.18;
 }
 .s-sub {
-  font-size: 13px; color: var(--muted); margin-top: 3px; font-weight: 500;
+  font-size: clamp(13px, 0.96vw, 15px); color: var(--muted); margin-top: 4px; font-weight: 500;
 }
 .s-badge {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
   background: #FFFFFF; border: 1px solid var(--line); color: var(--indigo);
   box-shadow: var(--shadow-sm); white-space: nowrap; flex-shrink: 0;
 }
 .s-badge.red { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
-.s-badge.cyan { background: var(--cyan-soft); border-color: var(--cyan-border); color: #0077A3; }
-.s-badge.green { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
-.s-badge.amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.s-badge.cyan { background: var(--cyan-soft); border-color: var(--cyan-border); color: var(--cyan-text); }
+.s-badge.green { background: var(--green-soft); border-color: var(--green-border); color: var(--green-text); }
+.s-badge.amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-text); }
 
 /* Main body flex container */
 .s-body {
@@ -241,12 +244,31 @@ html, body {
   background: #F1F5F9; border: 1px solid #CBD5E1; color: var(--indigo);
 }
 
+/* Inline code pill */
+code {
+  display: inline-block; padding: 1px 6px; border-radius: 5px;
+  background: #F1F5F9; border: 1px solid #E2E8F0; color: var(--indigo);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em; font-weight: 600; vertical-align: baseline;
+}
+/* Accessible keyboard focus */
+:focus-visible {
+  outline: 2.5px solid var(--cyan); outline-offset: 2px; border-radius: 8px;
+}
+
 /* Clean Cards with FLAT ::before top/left accent (NO curved border-top glitch!) */
 .card {
   position: relative; overflow: hidden;
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 15px 17px; box-shadow: var(--shadow-sm);
+  background: var(--card); border: 1px solid var(--line); border-radius: 15px;
+  padding: clamp(16px, 1.5vw, 24px) clamp(18px, 1.6vw, 26px); box-shadow: var(--shadow-sm);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease;
+}
+/* Ensure single-row card grids fill vertical space gracefully on larger screens */
+.s-body > .grid-2 > .card,
+.s-body > .grid-3 > .card,
+.s-body > .grid-4 > .card {
+  min-height: clamp(190px, 30vh, 300px);
+  display: flex; flex-direction: column; justify-content: center;
 }
 .card::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
@@ -269,15 +291,15 @@ html, body {
 }
 
 .card-kicker {
-  font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;
 }
-.card-title { font-size: 15.5px; font-weight: 800; color: var(--indigo); line-height: 1.25; margin-bottom: 6px; }
-.card-text { font-size: 12.8px; color: var(--slate); line-height: 1.48; }
+.card-title { font-size: clamp(15.5px, 1.2vw, 19px); font-weight: 800; color: var(--indigo); line-height: 1.26; margin-bottom: 7px; }
+.card-text { font-size: clamp(13px, 0.96vw, 14.8px); color: var(--slate); line-height: 1.54; }
 .zoom-pill {
   display: inline-flex; align-items: center; gap: 4px;
   font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-  background: var(--cyan-soft); color: #0077A3; border: 1px solid var(--cyan-border);
+  background: var(--cyan-soft); color: var(--cyan-text); border: 1px solid var(--cyan-border);
   transition: all 0.2s ease;
 }
 .card.clickable:hover .zoom-pill { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
@@ -285,36 +307,36 @@ html, body {
 /* Tag / Chip */
 .chip {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
   background: #F1F5F9; color: var(--indigo); border: 1px solid var(--line);
 }
 .chip.red    { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
 .chip.indigo { background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo-border); }
-.chip.cyan   { background: var(--cyan-soft); color: #0077A3; border-color: var(--cyan-border); }
-.chip.green  { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
-.chip.amber  { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+.chip.cyan   { background: var(--cyan-soft); color: var(--cyan-text); border-color: var(--cyan-border); }
+.chip.green  { background: var(--green-soft); color: var(--green-text); border-color: var(--green-border); }
+.chip.amber  { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); }
 
 /* Grids */
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
-.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
-.grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(14px, 1.4vw, 22px); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.4vw, 22px); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.2vw, 20px); }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 
 /* Metric Big Number */
 .big-num {
-  font-size: 32px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05;
+  font-size: clamp(28px, 2.5vw, 40px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08;
   color: var(--indigo); font-variant-numeric: tabular-nums;
 }
 .big-num.red   { color: var(--red); }
-.big-num.cyan  { color: var(--cyan); }
-.big-num.green { color: var(--green); }
-.big-num.amber { color: var(--amber); }
+.big-num.cyan  { color: var(--cyan-text); }
+.big-num.green { color: var(--green-text); }
+.big-num.amber { color: var(--amber-text); }
 
 /* Clean Bullet List */
-.clean-list { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+.clean-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .clean-list li {
-  position: relative; padding-left: 16px; font-size: 12.8px; color: var(--slate); line-height: 1.44;
+  position: relative; padding-left: 17px; font-size: clamp(13px, 0.94vw, 14.5px); color: var(--slate); line-height: 1.48;
 }
 .clean-list li::before {
   content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 50%;
@@ -444,19 +466,28 @@ html, body {
 
 /* Animated Pipeline (T3, PL2.1, PL5.1, PL9.2, C.III.1, C.IV.1) */
 .pipe-row {
-  display: grid; gap: 14px; align-items: stretch; position: relative;
+  display: grid; gap: clamp(18px, 1.8vw, 28px); align-items: stretch; position: relative;
 }
 .pipe-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
 .pipe-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
 .pipe-step {
-  position: relative; overflow: hidden;
-  background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 14px;
-  padding: 15px 15px 14px; box-shadow: var(--shadow-sm);
+  position: relative; overflow: visible;
+  background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 15px;
+  padding: clamp(16px, 1.6vw, 24px) clamp(15px, 1.4vw, 22px); box-shadow: var(--shadow-sm);
+  min-height: clamp(190px, 28vh, 275px);
   display: flex; flex-direction: column; justify-content: space-between;
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 .pipe-step::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--indigo);
+  border-radius: 14px 14px 0 0;
+}
+.pipe-step:not(:last-child)::after {
+  content: "→"; position: absolute; right: calc(-0.5 * clamp(18px, 1.8vw, 28px) - 9px); top: 50%;
+  transform: translateY(-50%); width: 18px; height: 18px; border-radius: 50%;
+  background: #FFFFFF; border: 1.5px solid var(--cyan-border); color: var(--cyan-text);
+  font-size: 11px; font-weight: 900; display: grid; place-items: center; z-index: 4;
+  box-shadow: var(--shadow-sm); pointer-events: none;
 }
 .pipe-step.p-red::before   { background: var(--red); }
 .pipe-step.p-cyan::before  { background: var(--cyan); }
@@ -467,7 +498,7 @@ html, body {
 
 .pipe-track {
   height: 6px; border-radius: 999px; background: #E2E8F0; position: relative; overflow: hidden;
-  margin-bottom: 14px;
+  margin-bottom: clamp(14px, 2vh, 22px);
 }
 .pipe-pulse {
   position: absolute; top: 0; left: -25%; width: 28%; height: 100%; border-radius: 999px;
@@ -475,6 +506,10 @@ html, body {
   animation: pipeSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 @keyframes pipeSweep { 0% { left: -28%; } 100% { left: 105%; } }
+@media (prefers-reduced-motion: reduce) {
+  .spin-cw, .spin-ccw, .float-kpi, .pipe-pulse { animation: none !important; }
+  .slide, .card, .pipe-step, .sat-card { transition: none !important; }
+}
 
 /* Progress Bars (R-point, KNM) */
 .bar-row { display: flex; flex-direction: column; gap: 9px; }
@@ -704,11 +739,11 @@ html, body {
       <div class="fk-l">Chuẩn quy trình · Minh bạch T0</div>
     </div>
     <div class="float-kpi fk-3">
-      <div class="fk-n" style="color:var(--cyan);">LMS – AI</div>
+      <div class="fk-n" style="color:var(--cyan-text);">LMS – AI</div>
       <div class="fk-l">EdTech · R-point &amp; Chấm AI</div>
     </div>
     <div class="float-kpi fk-4">
-      <div class="fk-n" style="color:var(--green);">Đào Tạo</div>
+      <div class="fk-n" style="color:var(--green-text);">Đào Tạo</div>
       <div class="fk-l">QLĐT &amp; VH · 4 Bộ môn</div>
     </div>
   </div>
@@ -1442,18 +1477,12 @@ html, body {
     <span class="chip green" style="margin-top:12px;align-self:flex-start;">Phòng QLĐT &amp; VH</span>
   </div>
 </div>
-<div class="grid-3">
-  <div class="card" style="padding:11px 14px;display:flex;justify-content:space-between;align-items:center;">
-    <span style="font-size:12.5px;font-weight:700;color:var(--slate);">Trắc nghiệm máy</span>
-    <span class="chip green">Công bố 24 giờ</span>
-  </div>
-  <div class="card" style="padding:11px 14px;display:flex;justify-content:space-between;align-items:center;">
-    <span style="font-size:12.5px;font-weight:700;color:var(--slate);">Dự án / Thực hành / Vấn đáp</span>
-    <span class="chip cyan">Chấm ≤ 01 LV</span>
-  </div>
-  <div class="card" style="padding:11px 14px;display:flex;justify-content:space-between;align-items:center;">
-    <span style="font-size:12.5px;font-weight:700;color:var(--slate);">Tự luận / Bài viết</span>
-    <span class="chip indigo">Chấm ≤ 05 LV</span>
+<div class="card left-accent top-indigo" style="padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+  <span style="font-size:12px;font-weight:800;letter-spacing:0.06em;color:var(--indigo);text-transform:uppercase;">SLA Chấm &amp; Công bố điểm chuẩn</span>
+  <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13px;font-weight:600;color:var(--slate);">Trắc nghiệm máy</span><span class="chip green">Công bố 24 giờ</span></div>
+    <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13px;font-weight:600;color:var(--slate);">Dự án / Thực hành / Vấn đáp</span><span class="chip cyan">Chấm ≤ 01 LV</span></div>
+    <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13px;font-weight:600;color:var(--slate);">Tự luận / Bài viết</span><span class="chip indigo">Chấm ≤ 05 LV</span></div>
   </div>
 </div>
 </div>
@@ -1921,36 +1950,36 @@ html, body {
       </div>
       <div class="s-body">
     <div class="grid-4">
-      <div class="card top-amber">
-        <div class="chip amber" style="margin-bottom:8px;">MỨC 1 • KHIỂN TRÁCH</div>
-        <div class="big-num amber" style="font-size:28px;margin-bottom:6px;">− 25%</div>
+      <div class="card top-amber" style="background:linear-gradient(180deg,#FFFFFF 0%,#FFFBEB 100%);border-color:var(--amber-border);">
+        <div class="chip amber" style="margin-bottom:10px;align-self:flex-start;">MỨC 1 • KHIỂN TRÁCH</div>
+        <div class="big-num amber" style="margin-bottom:8px;">− 25%</div>
         <div class="card-title">Trừ 25% điểm bài thi</div>
         <ul class="clean-list">
           <li>Đi muộn &lt; 15 phút sau khi phát đề.</li>
           <li>Mất trật tự, nhìn bài bạn (tái phạm sau 01 lần nhắc nhở).</li>
         </ul>
       </div>
-      <div class="card top-cyan">
-        <div class="chip cyan" style="margin-bottom:8px;">MỨC 2 • CẢNH CÁO</div>
-        <div class="big-num cyan" style="font-size:28px;margin-bottom:6px;">− 50%</div>
+      <div class="card top-cyan" style="background:linear-gradient(180deg,#FFFFFF 0%,#F0F9FF 100%);border-color:var(--cyan-border);">
+        <div class="chip cyan" style="margin-bottom:10px;align-self:flex-start;">MỨC 2 • CẢNH CÁO</div>
+        <div class="big-num cyan" style="margin-bottom:8px;">− 50%</div>
         <div class="card-title">Trừ 50% điểm bài thi</div>
         <ul class="clean-list">
           <li>Trao đổi bài, hỏi bài bạn bên cạnh sau <strong>02 lần nhắc nhở</strong>.</li>
           <li>Chuyển giấy nháp, tự ý đổi chỗ ngồi trong phòng thi.</li>
         </ul>
       </div>
-      <div class="card top-red">
-        <div class="chip red" style="margin-bottom:8px;">MỨC 3 • ĐÌNH CHỈ THI</div>
-        <div class="big-num red" style="font-size:28px;margin-bottom:6px;">0 ĐIỂM</div>
+      <div class="card top-red" style="background:linear-gradient(180deg,#FFFFFF 0%,#FFF1F2 100%);border-color:var(--red-border);">
+        <div class="chip red" style="margin-bottom:10px;align-self:flex-start;">MỨC 3 • ĐÌNH CHỈ THI</div>
+        <div class="big-num red" style="margin-bottom:8px;">0 ĐIỂM</div>
         <div class="card-title">Hủy bài · Bắt buộc Học lại</div>
         <ul class="clean-list red-dots">
           <li>Mang tài liệu, điện thoại, dùng AI trái phép, tắt LMS Connect.</li>
           <li>Tái phạm sau khi đã bị cảnh cáo Mức 2. <strong>Không được thi lại</strong>.</li>
         </ul>
       </div>
-      <div class="card top-indigo" style="background:linear-gradient(180deg,#FFFFFF 0%,#FEF2F3 100%);">
-        <div class="chip indigo" style="margin-bottom:8px;">MỨC 4 • NGHIÊM TRỌNG</div>
-        <div class="big-num red" style="font-size:24px;margin-bottom:6px;">THÔI HỌC</div>
+      <div class="card top-indigo" style="background:linear-gradient(180deg,#FEF2F3 0%,#FDE2E4 100%);border:2px solid var(--red);">
+        <div class="chip indigo" style="margin-bottom:10px;align-self:flex-start;">MỨC 4 • NGHIÊM TRỌNG</div>
+        <div class="big-num red" style="font-size:clamp(24px,2.1vw,34px);margin-bottom:8px;">THÔI HỌC</div>
         <div class="card-title">Hủy toàn kỳ · Buộc thôi học</div>
         <ul class="clean-list red-dots">
           <li>Nhờ người thi hộ / thi hộ; mua bán đề thi.</li>
@@ -2981,10 +3010,26 @@ window.addEventListener("resize", resizeRadials);
 // Init
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("img[data-logo='1']").forEach(img => { img.src = RIKKEI_LOGO; });
+  // Make all clickable cards keyboard-accessible (A11y)
+  document.querySelectorAll("[onclick]").forEach(el => {
+    if (!["BUTTON", "A", "INPUT"].includes(el.tagName)) {
+      el.setAttribute("role", "button");
+      el.setAttribute("tabindex", "0");
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          e.stopPropagation();
+          el.click();
+        }
+      });
+    }
+  });
   updateTaskbar();
   init3DTilt();
   resizeRadials();
-  requestAnimationFrame(animateOrbits);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    requestAnimationFrame(animateOrbits);
+  }
 });
 </script>
 </body>
